@@ -1,8 +1,10 @@
-import { createApp } from './app';
+import app from './app';
 import { env } from './config/env';
 
-const app = createApp();
+if (!process.env.VERCEL) {
+  app.listen(env.port, () => {
+    console.log(`Hike London API running at http://localhost:${env.port}/api/v1`);
+  });
+}
 
-app.listen(env.port, () => {
-  console.log(`Hike London API running at http://localhost:${env.port}/api/v1`);
-});
+export default app;

@@ -1,5 +1,7 @@
 import cors from 'cors';
 import express from 'express';
+import fs from 'fs';
+import path from 'path';
 import { env } from './config/env';
 import { prisma } from './config/database';
 import { errorHandler } from './middleware/errorHandler';
@@ -53,6 +55,22 @@ export function createApp() {
       maxRequests: 180,
     })
   );
+
+  app.get('/favicon.ico', (_req, res) => {
+    const candidates = [
+      path.resolve(process.cwd(), 'public', 'favicon.ico'),
+      path.resolve(__dirname, '..', 'public', 'favicon.ico'),
+    ];
+    for (const filePath of candidates) {
+      if (fs.existsSync(filePath)) {
+        res.setHeader('Content-Type', 'image/x-icon');
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.sendFile(filePath);
+        return;
+      }
+    }
+    res.status(204).end();
+  });
 
   app.get('/', (_req, res) => {
     res.json({
@@ -120,3 +138,6 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+export const app = createApp();
+export default app;
