@@ -48,6 +48,14 @@ async function verifyAdmin(request: Request): Promise<boolean> {
   return false;
 }
 
+function supabaseAuthHeaders(key: string, extra?: Record<string, string>) {
+  const headers: Record<string, string> = { apikey: key, ...extra };
+  if (key.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 export async function GET(request: Request) {
   try {
     if (!(await verifyAdmin(request))) {
@@ -58,11 +66,7 @@ export async function GET(request: Request) {
     if (sb) {
       const res = await fetch(`${sb.url}/storage/v1/object/list/${sb.bucket}`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${sb.key}`,
-          apikey: sb.key,
-          'Content-Type': 'application/json',
-        },
+        headers: supabaseAuthHeaders(sb.key, { 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           prefix: '',
           limit: 200,
@@ -144,10 +148,7 @@ export async function DELETE(request: Request) {
     if (sb) {
       const delRes = await fetch(`${sb.url}/storage/v1/object/${sb.bucket}/${encodeURIComponent(base)}`, {
         method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${sb.key}`,
-          apikey: sb.key,
-        },
+        headers: supabaseAuthHeaders(sb.key),
       });
       if (!delRes.ok) {
         return NextResponse.json({ error: 'Could not delete file from Supabase Storage' }, { status: 500 });

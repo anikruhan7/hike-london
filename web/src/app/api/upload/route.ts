@@ -80,14 +80,17 @@ async function uploadToSupabaseStorage(
   if (!supabaseUrl || !serviceKey) return null;
 
   const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'hike-london-media';
+  const headers: Record<string, string> = {
+    apikey: serviceKey,
+    'Content-Type': contentType,
+    'x-upsert': 'true',
+  };
+  if (serviceKey.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${serviceKey}`;
+  }
   const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${safeName}`, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${serviceKey}`,
-      apikey: serviceKey,
-      'Content-Type': contentType,
-      'x-upsert': 'true',
-    },
+    headers,
     body: new Uint8Array(bytes),
   });
 
