@@ -3,19 +3,23 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const API_ORIGIN = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
+const API_ORIGIN = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000').replace(/\/+$/, '');
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+
+const MIME_BY_EXT: Record<'.jpg' | '.png' | '.webp', string> = {
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+};
 
 /**
  * Verifies real binary magic bytes (prevents spoofed Content-Type / disguised scripts).
  */
 function detectSafeRasterExtension(buf: Buffer): '.jpg' | '.png' | '.webp' | null {
   if (buf.length < 12) return null;
-  // JPEG: FF D8 FF
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
     return '.jpg';
   }
-  // PNG: 89 50 4E 47 0D 0A 1A 0A
   if (
     buf[0] === 0x89 &&
     buf[1] === 0x50 &&
@@ -28,7 +32,6 @@ function detectSafeRasterExtension(buf: Buffer): '.jpg' | '.png' | '.webp' | nul
   ) {
     return '.png';
   }
-  // WebP: RIFF....WEBP
   if (
     buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
     buf.subarray(8, 12).toString('ascii') === 'WEBP'
@@ -39,9 +42,10 @@ function detectSafeRasterExtension(buf: Buffer): '.jpg' | '.png' | '.webp' | nul
 }
 
 async function verifyAdminSession(headersToForward: Record<string, string>): Promise<boolean> {
-  const candidates = Array.from(
-    new Set([API_ORIGIN, 'http://127.0.0.1:4000', 'http://localhost:4000'])
-  );
+  const isRemote = API_ORIGIN.startsWith('https://');
+  const candidates = isRemote
+    ? [API_ORIGIN]
+    : Array.from(new Set([API_ORIGIN, 'http://127.0.0.1:4000', 'http://localhost:4000']));
 
   for (let attempt = 0; attempt < 2; attempt++) {
     for (const origin of candidates) {
@@ -56,7 +60,7 @@ async function verifyAdminSession(headersToForward: Record<string, string>): Pro
         }
         if (res.status === 401 || res.status === 403) return false;
       } catch {
-        // Retry next origin / attempt in case API is briefly reloading
+        // Retry next origin / attempt
       }
     }
     if (attempt === 0) {
@@ -66,9 +70,37 @@ async function verifyAdminSession(headersToForward: Record<string, string>): Pro
   throw new Error('Authentication service is temporarily unavailable. Please try again.');
 }
 
+async function uploadToSupabaseStorage(
+  safeName: string,
+  bytes: Buffer,
+  contentType: string
+): Promise<string | null> {
+  const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, '');
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceKey) return null;
+
+  const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'hike-london-media';
+  const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${safeName}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${serviceKey}`,
+      apikey: serviceKey,
+      'Content-Type': contentType,
+      'x-upsert': 'true',
+    },
+    body: new Uint8Array(bytes),
+  });
+
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text().catch(() => '');
+    throw new Error(`Supabase Storage upload failed (${uploadRes.status}): ${errText || 'Check bucket permissions'}`);
+  }
+
+  return `${supabaseUrl}/storage/v1/object/public/${bucket}/${safeName}`;
+}
+
 export async function POST(request: Request) {
   try {
-    // 1. Require valid Admin session via HttpOnly cookie or Bearer token
     const authHeader = request.headers.get('authorization');
     const cookieHeader = request.headers.get('cookie');
     const forwardHeaders: Record<string, string> = {};
@@ -81,7 +113,7 @@ export async function POST(request: Request) {
 
     if (!forwardHeaders.Authorization && !forwardHeaders.Cookie) {
       return NextResponse.json(
-        { error: 'Unauthorized: please sign in to the Admin panel to upload files.' },
+        { error: 'Unauthorized: please sign in to upload files.' },
         { status: 401 }
       );
     }
@@ -94,7 +126,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Validate file size and genuine binary magic bytes
     const formData = await request.formData();
     const file = formData.get('file');
 
@@ -119,6 +150,18 @@ export async function POST(request: Request) {
     }
 
     const safeName = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}${verifiedExt}`;
+
+    // Prefer Supabase Storage when configured (required for persistent uploads on Vercel)
+    const supabasePublicUrl = await uploadToSupabaseStorage(
+      safeName,
+      bytes,
+      MIME_BY_EXT[verifiedExt]
+    );
+    if (supabasePublicUrl) {
+      return NextResponse.json({ url: supabasePublicUrl }, { status: 201 });
+    }
+
+    // Fallback: local disk uploads for local Mac/server development
     const uploadsDir = path.join(process.cwd(), 'uploads');
     await mkdir(uploadsDir, { recursive: true });
     await writeFile(path.join(uploadsDir, safeName), bytes);

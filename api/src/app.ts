@@ -25,11 +25,17 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use(securityHeaders);
 
+  const allowedOrigins = env.corsOrigin
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
       origin: [
-        env.corsOrigin,
+        ...allowedOrigins,
         'http://127.0.0.1:3000',
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/,
         /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/,
       ],
       credentials: true,
