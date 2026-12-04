@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#F1F5F9"/>
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="34" width="1192" height="64" rx="22" fill="#001E37"/>
+  <rect x="44" y="76" width="1192" height="22" fill="#001E37"/>
+  <text x="84" y="74" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">Hike London · One-Page Express Checkout</text>
+  <rect x="990" y="50" width="212" height="32" rx="16" fill="#01A1C1"/>
+  <text x="1096" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">SSL Encrypted · Live Sync</text>
+
+  <!-- Left Column: Delivery & Payment -->
+  <text x="84" y="148" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">1. Choose Fulfillment</text>
+  <rect x="84" y="168" width="320" height="92" rx="14" fill="#E0F9FF" stroke="#01A1C1" stroke-width="2.5"/>
+  <text x="108" y="204" fill="#001E37" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">✓ Click &amp; Collect (Free)</text>
+  <text x="108" y="232" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="13">London Flagship · Ready in 15 mins</text>
+
+  <rect x="424" y="168" width="320" height="92" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="448" y="204" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Next-Day Courier Delivery</text>
+  <text x="448" y="232" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="13">Tracked UK Shipping · £4.95</text>
+
+  <text x="84" y="314" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">2. Express Payment &amp; Loyalty</text>
+  <rect x="84" y="336" width="206" height="58" rx="12" fill="#09152B"/>
+  <text x="187" y="371" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Apple Pay</text>
+  <rect x="308" y="336" width="206" height="58" rx="12" fill="#1E293B"/>
+  <text x="411" y="371" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Google Pay</text>
+  <rect x="532" y="336" width="212" height="58" rx="12" fill="#01A1C1"/>
+  <text x="638" y="371" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Debit / Credit Card</text>
+
+  <rect x="84" y="420" width="660" height="106" rx="16" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="112" y="458" fill="#065F46" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Unified Loyalty Rewards Synced Automatically</text>
+  <text x="112" y="486" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="14">This order awards +140 Hike London points usable online or at any store till.</text>
+
+  <rect x="84" y="554" width="660" height="84" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="112" y="590" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Instant Inventory Deduction</text>
+  <text x="112" y="616" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="13">Completing checkout deducts stock in real time across Webstore, POS &amp; Warehouse.</text>
+
+  <!-- Right Order Summary -->
+  <rect x="786" y="132" width="416" height="506" rx="20" fill="#001E37"/>
+  <text x="818" y="176" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">Order Summary</text>
+  <rect x="818" y="200" width="352" height="72" rx="12" fill="#0E2E4A"/>
+  <text x="838" y="230" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Botanical Glow Vitamin C Serum</text>
+  <text x="838" y="254" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="13">Qty 2 · £84.00</text>
+  <rect x="818" y="286" width="352" height="72" rx="12" fill="#0E2E4A"/>
+  <text x="838" y="316" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Velvet Rose Luxury Candle Set</text>
+  <text x="838" y="340" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="13">Qty 1 · £32.00</text>
+  <rect x="818" y="378" width="234" height="44" rx="10" fill="#18233B" stroke="#334155"/>
+  <text x="836" y="406" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="13">Promo: EASY10</text>
+  <rect x="1064" y="378" width="106" height="44" rx="10" fill="#01A1C1"/>
+  <text x="1117" y="405" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Applied</text>
+  <line x1="818" y1="450" x2="1170" y2="450" stroke="#1E3A5F"/>
+  <text x="818" y="486" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="15">Subtotal</text>
+  <text x="1170" y="486" text-anchor="end" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">£116.00</text>
+  <text x="818" y="516" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="15">Promo (10% OFF)</text>
+  <text x="1170" y="516" text-anchor="end" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">-£11.60</text>
+  <text x="818" y="556" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">Total Due</text>
+  <text x="1170" y="556" text-anchor="end" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800">£104.40</text>
+  <rect x="818" y="576" width="352" height="46" rx="12" fill="#00A79D"/>
+  <text x="994" y="605" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Complete Order · £104.40</text>
+</svg>

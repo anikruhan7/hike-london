@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF7FC"/>
+      <stop offset="1" stop-color="#DCEEF7"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="60" y1="108" x2="880" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#001E37"/>
+      <stop offset="1" stop-color="#0C4A6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Browser Window -->
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="34" width="1192" height="54" rx="22" fill="#001E37"/>
+  <rect x="44" y="66" width="1192" height="22" fill="#001E37"/>
+  <circle cx="78" cy="61" r="7" fill="#F87171"/>
+  <circle cx="102" cy="61" r="7" fill="#FBBF24"/>
+  <circle cx="126" cy="61" r="7" fill="#34D399"/>
+  <rect x="360" y="47" width="460" height="28" rx="14" fill="#0E2E4A"/>
+  <text x="590" y="66" text-anchor="middle" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">shop.hikelondon.co.uk  ·  Live Synced Storefront</text>
+  <!-- Store Nav -->
+  <text x="84" y="124" fill="#001E37" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">hike <tspan fill="#00A79D" font-weight="600">london</tspan></text>
+  <text x="290" y="122" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">New Arrivals</text>
+  <text x="405" y="122" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">Beauty</text>
+  <text x="480" y="122" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">Food &amp; Catering</text>
+  <text x="615" y="122" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500">Apparel</text>
+  <rect x="750" y="102" width="145" height="32" rx="16" fill="#E0F9FF"/>
+  <text x="822" y="123" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">Click &amp; Collect</text>
+  <!-- Hero Banner -->
+  <rect x="76" y="152" width="820" height="172" rx="18" fill="url(#hero)"/>
+  <rect x="108" y="176" width="150" height="24" rx="12" fill="#01A1C1"/>
+  <text x="183" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">REAL-TIME STOCK SYNC</text>
+  <text x="108" y="236" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="700">High-Converting Storefront</text>
+  <text x="108" y="266" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="15">Mobile-first templates · Instant variant swatches · Unified loyalty</text>
+  <rect x="108" y="280" width="150" height="30" rx="8" fill="#00A79D"/>
+  <text x="183" y="300" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Shop Collection</text>
+  <rect x="650" y="174" width="220" height="128" rx="14" fill="#FFFFFF" fill-opacity="0.1"/>
+  <text x="672" y="206" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">CONVERSION LIFT</text>
+  <text x="672" y="248" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800">+32.4%</text>
+  <text x="672" y="276" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="13">0% overselling guaranteed</text>
+  <!-- Product Grid (3 cards) -->
+  <rect x="76" y="346" width="258" height="308" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="92" y="362" width="226" height="136" rx="12" fill="#E0F1FF"/>
+  <rect x="164" y="392" width="82" height="78" rx="14" fill="#001E37"/>
+  <text x="205" y="436" text-anchor="middle" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">SERUM</text>
+  <rect x="104" y="374" width="76" height="22" rx="11" fill="#01A1C1"/>
+  <text x="142" y="389" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">28 IN STOCK</text>
+  <text x="96" y="524" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Botanical Glow Serum</text>
+  <text x="96" y="546" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Beauty · +45 Loyalty pts</text>
+  <text x="96" y="580" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">£42.00</text>
+  <rect x="96" y="598" width="218" height="38" rx="10" fill="#001E37"/>
+  <text x="205" y="622" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Add to Bag</text>
+
+  <rect x="357" y="346" width="258" height="308" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="373" y="362" width="226" height="136" rx="12" fill="#DCFCE7"/>
+  <rect x="442" y="390" width="88" height="80" rx="14" fill="#065F46"/>
+  <text x="486" y="436" text-anchor="middle" fill="#A7F3D0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">GOURMET</text>
+  <rect x="385" y="374" width="76" height="22" rx="11" fill="#10B981"/>
+  <text x="423" y="389" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">22 IN STOCK</text>
+  <text x="377" y="524" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Artisan Olive Oil Trio</text>
+  <text x="377" y="546" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Food · +40 Loyalty pts</text>
+  <text x="377" y="580" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">£36.50</text>
+  <rect x="377" y="598" width="218" height="38" rx="10" fill="#001E37"/>
+  <text x="486" y="622" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Add to Bag</text>
+
+  <rect x="638" y="346" width="258" height="308" rx="16" fill="#F8FAFC" stroke="#01A1C1" stroke-width="2"/>
+  <rect x="654" y="362" width="226" height="136" rx="12" fill="#FEF3C7"/>
+  <rect x="720" y="390" width="94" height="80" rx="14" fill="#92400E"/>
+  <text x="767" y="436" text-anchor="middle" fill="#FDE68A" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">PLATTER</text>
+  <rect x="666" y="374" width="92" height="22" rx="11" fill="#001E37"/>
+  <text x="712" y="389" text-anchor="middle" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">CLICK &amp; COLLECT</text>
+  <text x="658" y="524" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Executive Grazing Box</text>
+  <text x="658" y="546" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Catering · +95 Loyalty pts</text>
+  <text x="658" y="580" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">£95.00</text>
+  <rect x="658" y="598" width="218" height="38" rx="10" fill="#01A1C1"/>
+  <text x="767" y="622" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Added to Bag ✓</text>
+
+  <!-- Right Slide-Out Cart Drawer -->
+  <rect x="920" y="102" width="292" height="552" rx="18" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="944" y="138" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Shopping Bag (2)</text>
+  <rect x="944" y="158" width="244" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="960" y="185" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Botanical Glow Serum</text>
+  <text x="960" y="207" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Qty 1 · £42.00</text>
+  <rect x="944" y="238" width="244" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="960" y="265" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Executive Grazing Box</text>
+  <text x="960" y="287" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Qty 1 · £95.00</text>
+  <rect x="944" y="326" width="244" height="44" rx="10" fill="#E0F9FF"/>
+  <text x="960" y="353" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">Promo EASY10 Applied (-10%)</text>
+  <rect x="944" y="388" width="244" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="960" y="414" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Fulfillment Method</text>
+  <text x="960" y="440" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">✓ Click &amp; Collect · Ready 15 min</text>
+  <line x1="944" y1="486" x2="1188" y2="486" stroke="#CBD5E1"/>
+  <text x="944" y="518" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="14">Subtotal</text>
+  <text x="1188" y="518" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">£137.00</text>
+  <text x="944" y="544" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Discount</text>
+  <text x="1188" y="544" text-anchor="end" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">-£13.70</text>
+  <text x="944" y="580" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800">Total</text>
+  <text x="1188" y="580" text-anchor="end" fill="#001E37" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">£123.30</text>
+  <rect x="944" y="598" width="244" height="42" rx="10" fill="#01A1C1"/>
+  <text x="1066" y="624" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Express Checkout →</text>
+</svg>

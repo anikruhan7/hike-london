@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#EBF4F9"/>
+  <rect x="44" y="34" width="1192" height="652" rx="24" fill="#0F172A"/>
+  <rect x="62" y="52" width="1156" height="616" rx="16" fill="#FFFFFF"/>
+  <!-- Top POS Bar -->
+  <rect x="62" y="52" width="1156" height="60" rx="16" fill="#001E37"/>
+  <rect x="62" y="92" width="1156" height="20" fill="#001E37"/>
+  <text x="96" y="89" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">hike <tspan fill="#00A79D">london</tspan> <tspan fill="#91E8F9" font-weight="500" font-size="14">· Register #01</tspan></text>
+  <rect x="976" y="66" width="214" height="32" rx="16" fill="#10B981" fill-opacity="0.2" stroke="#34D399"/>
+  <text x="1083" y="87" text-anchor="middle" fill="#6EE7B7" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">● Live PostgreSQL Sync</text>
+
+  <!-- Category Pills -->
+  <rect x="92" y="134" width="84" height="34" rx="17" fill="#01A1C1"/>
+  <text x="134" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">All</text>
+  <rect x="188" y="134" width="96" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="236" y="156" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Beauty</text>
+  <rect x="296" y="134" width="118" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="355" y="156" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Food &amp; Catering</text>
+  <rect x="426" y="134" width="106" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="479" y="156" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Apparel</text>
+
+  <!-- Product Tiles (6 tiles) -->
+  <rect x="92" y="188" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#01A1C1" stroke-width="2"/>
+  <rect x="108" y="204" width="180" height="96" rx="10" fill="#E0F1FF"/>
+  <text x="198" y="258" text-anchor="middle" fill="#001E37" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">VITAMIN C SERUM</text>
+  <text x="108" y="328" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Botanical Glow Serum</text>
+  <text x="108" y="352" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">28 in stock · +45 pts</text>
+  <text x="108" y="384" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£42.00</text>
+
+  <rect x="320" y="188" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="336" y="204" width="180" height="96" rx="10" fill="#DCFCE7"/>
+  <text x="426" y="258" text-anchor="middle" fill="#065F46" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">OLIVE OIL TRIO</text>
+  <text x="336" y="328" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Artisan Olive Oil Trio</text>
+  <text x="336" y="352" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">22 in stock · +40 pts</text>
+  <text x="336" y="384" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£36.50</text>
+
+  <rect x="548" y="188" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#01A1C1" stroke-width="2"/>
+  <rect x="564" y="204" width="180" height="96" rx="10" fill="#FEF3C7"/>
+  <text x="654" y="258" text-anchor="middle" fill="#92400E" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">GRAZING PLATTER</text>
+  <text x="564" y="328" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Executive Grazing Box</text>
+  <text x="564" y="352" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">15 in stock · +95 pts</text>
+  <text x="564" y="384" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£95.00</text>
+
+  <rect x="92" y="422" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="108" y="438" width="180" height="96" rx="10" fill="#E2E8F0"/>
+  <text x="198" y="492" text-anchor="middle" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">ZIP JACKET</text>
+  <text x="108" y="562" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Nordic Tech Jacket</text>
+  <text x="108" y="586" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">24 in stock · +90 pts</text>
+  <text x="108" y="618" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£89.00</text>
+
+  <rect x="320" y="422" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="336" y="438" width="180" height="96" rx="10" fill="#FCE7F3"/>
+  <text x="426" y="492" text-anchor="middle" fill="#831843" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">LUXURY CANDLE</text>
+  <text x="336" y="562" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Velvet Rose Candle Set</text>
+  <text x="336" y="586" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">34 in stock · +35 pts</text>
+  <text x="336" y="618" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£32.00</text>
+
+  <rect x="548" y="422" width="212" height="216" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="564" y="438" width="180" height="96" rx="10" fill="#EDE9FE"/>
+  <text x="654" y="492" text-anchor="middle" fill="#4C1D95" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">CERAMIC CARAFE</text>
+  <text x="564" y="562" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Pour-Over Carafe</text>
+  <text x="564" y="586" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">18 in stock · +40 pts</text>
+  <text x="564" y="618" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800">£38.00</text>
+
+  <!-- Right Live POS Register Panel -->
+  <rect x="792" y="134" width="398" height="504" rx="18" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="820" y="174" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800">Current Sale</text>
+  <rect x="820" y="196" width="342" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="838" y="224" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Botanical Glow Serum</text>
+  <text x="838" y="248" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Qty 1 × £42.00</text>
+  <text x="1144" y="236" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">£42.00</text>
+
+  <rect x="820" y="276" width="342" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="838" y="304" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Executive Grazing Box</text>
+  <text x="838" y="328" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Qty 1 × £95.00</text>
+  <text x="1144" y="316" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">£95.00</text>
+
+  <rect x="820" y="364" width="342" height="46" rx="12" fill="#E0F1FF"/>
+  <text x="840" y="392" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">✦ VIP GROUP — 10% OFF APPLIED</text>
+
+  <text x="820" y="452" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="15">Subtotal</text>
+  <text x="1162" y="452" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">£137.00</text>
+  <text x="820" y="482" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">VIP Discount (10%)</text>
+  <text x="1162" y="482" text-anchor="end" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">-£13.70</text>
+  <line x1="820" y1="504" x2="1162" y2="504" stroke="#CBD5E1"/>
+  <text x="820" y="544" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">Total</text>
+  <text x="1162" y="544" text-anchor="end" fill="#001E37" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800">£123.30</text>
+  <rect x="820" y="566" width="342" height="52" rx="12" fill="#01A1C1"/>
+  <text x="991" y="598" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="800">PAY £123.30</text>
+</svg>

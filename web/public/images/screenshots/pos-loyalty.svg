@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#E8F4FA"/>
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="34" width="1192" height="64" rx="22" fill="#001E37"/>
+  <rect x="44" y="76" width="1192" height="22" fill="#001E37"/>
+  <text x="84" y="74" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">Hike London POS · Customer Loyalty &amp; Digital Receipts</text>
+  <rect x="980" y="50" width="224" height="32" rx="16" fill="#10B981"/>
+  <text x="1092" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">SALE COMPLETED · #HL-9482</text>
+
+  <!-- Customer VIP Card -->
+  <rect x="84" y="132" width="520" height="240" rx="20" fill="#001E37"/>
+  <rect x="114" y="160" width="136" height="26" rx="13" fill="#01A1C1"/>
+  <text x="182" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">VIP GOLD MEMBER</text>
+  <text x="114" y="226" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700">Sarah Bennett</text>
+  <text x="114" y="254" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="14">sarah.bennett@example.co.uk · +44 7700 900412</text>
+  <rect x="114" y="280" width="218" height="66" rx="12" fill="#0E2E4A"/>
+  <text x="132" y="305" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="11">LOYALTY BALANCE</text>
+  <text x="132" y="334" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800">2,480 pts</text>
+  <rect x="348" y="280" width="226" height="66" rx="12" fill="#0E2E4A"/>
+  <text x="366" y="305" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="11">AUTO VIP DISCOUNT</text>
+  <text x="366" y="334" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800">10% OFF</text>
+
+  <!-- Gift Card & Reward Actions -->
+  <rect x="84" y="396" width="520" height="248" rx="20" fill="#F7F9FC" stroke="#CBD5E1"/>
+  <text x="114" y="438" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700">Available Omnichannel Rewards</text>
+  <rect x="114" y="460" width="460" height="68" rx="12" fill="#FFFFFF" stroke="#01A1C1" stroke-width="1.5"/>
+  <text x="136" y="490" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">£20 Loyalty Voucher Unlocked</text>
+  <text x="136" y="512" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Redeemable in-store POS or online eCommerce checkout</text>
+  <rect x="114" y="544" width="460" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="136" y="574" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Digital Gift Card Balance · £45.00</text>
+  <text x="136" y="596" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">Synced centrally across all branches and webstore</text>
+
+  <!-- Right: Instant Digital Receipt -->
+  <rect x="646" y="132" width="556" height="512" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="646" y="132" width="556" height="86" rx="20" fill="#ECFDF5"/>
+  <text x="924" y="170" text-anchor="middle" fill="#065F46" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">✓ Payment Approved</text>
+  <text x="924" y="198" text-anchor="middle" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="14">Receipt #HL-9482 · London Flagship · Card Terminal</text>
+
+  <text x="686" y="264" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Nordic Tech Zip Jacket (×1)</text>
+  <text x="1162" y="264" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">£89.00</text>
+  <text x="686" y="302" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Botanical Glow Serum 50ml (×1)</text>
+  <text x="1162" y="302" text-anchor="end" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">£42.00</text>
+  <text x="686" y="340" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">VIP Loyalty Discount (10%)</text>
+  <text x="1162" y="340" text-anchor="end" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">-£13.10</text>
+  <line x1="686" y1="368" x2="1162" y2="368" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="686" y="410" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">Total Paid</text>
+  <text x="1162" y="410" text-anchor="end" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800">£117.90</text>
+  <rect x="686" y="438" width="476" height="54" rx="12" fill="#E0F9FF"/>
+  <text x="924" y="471" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">+135 Loyalty Points Added · Stock Synced to Webstore</text>
+  <rect x="686" y="520" width="228" height="48" rx="12" fill="#001E37"/>
+  <text x="800" y="550" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Email Receipt</text>
+  <rect x="934" y="520" width="228" height="48" rx="12" fill="#01A1C1"/>
+  <text x="1048" y="550" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">New Sale →</text>
+</svg>

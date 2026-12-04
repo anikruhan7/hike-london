@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#EEF6FB"/>
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="34" width="248" height="652" rx="22" fill="#001E37"/>
+  <rect x="240" y="34" width="52" height="652" fill="#001E37"/>
+  <text x="76" y="88" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">hike <tspan fill="#00A79D">london</tspan></text>
+  <rect x="68" y="128" width="200" height="44" rx="10" fill="#01A1C1"/>
+  <text x="90" y="156" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Product Catalogue</text>
+  <text x="90" y="206" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">Variant Matrices</text>
+  <text x="90" y="248" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">Stock Takes</text>
+  <text x="90" y="290" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">Purchase Orders</text>
+  <text x="90" y="332" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">Branch Transfers</text>
+  <text x="90" y="374" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">Channel Sync</text>
+
+  <!-- Main Header -->
+  <text x="328" y="88" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800">Centralized Inventory Hub</text>
+  <rect x="980" y="58" width="220" height="38" rx="19" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="1090" y="82" text-anchor="middle" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">● 4 Channels Synced Live</text>
+
+  <!-- 3 KPI Cards -->
+  <rect x="328" y="120" width="272" height="106" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="352" y="154" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">STOCK ON HAND</text>
+  <text x="352" y="202" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800">4,892 <tspan font-size="15" fill="#10B981" font-weight="700">99.4% acc</tspan></text>
+
+  <rect x="624" y="120" width="272" height="106" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="648" y="154" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">ALLOCATED ORDERS</text>
+  <text x="648" y="202" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800">186 <tspan font-size="15" fill="#64748B" font-weight="600">Web + POS</tspan></text>
+
+  <rect x="920" y="120" width="280" height="106" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="944" y="154" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">INCOMING PURCHASE ORDERS</text>
+  <text x="944" y="202" fill="#00A79D" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800">+640 <tspan font-size="15" fill="#64748B" font-weight="600">units</tspan></text>
+
+  <!-- Table -->
+  <rect x="328" y="252" width="872" height="398" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="328" y="252" width="872" height="52" rx="16" fill="#F1F5F9"/>
+  <text x="354" y="284" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">PRODUCT / SKU</text>
+  <text x="664" y="284" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">ON HAND</text>
+  <text x="794" y="284" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">ALLOCATED</text>
+  <text x="936" y="284" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">CHANNELS</text>
+
+  <!-- Row 1 -->
+  <text x="354" y="344" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Botanical Glow Vitamin C Serum</text>
+  <text x="354" y="366" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">#HL-1042-B · Beauty</text>
+  <rect x="664" y="334" width="74" height="28" rx="14" fill="#ECFDF5"/>
+  <text x="701" y="353" text-anchor="middle" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">28</text>
+  <text x="814" y="353" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">6 units</text>
+  <rect x="936" y="334" width="76" height="26" rx="8" fill="#E0F9FF"/>
+  <text x="974" y="351" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Webstore</text>
+  <rect x="1020" y="334" width="54" height="26" rx="8" fill="#F1F5F9"/>
+  <text x="1047" y="351" text-anchor="middle" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">POS</text>
+  <line x1="354" y1="386" x2="1174" y2="386" stroke="#F1F5F9"/>
+
+  <!-- Row 2 -->
+  <text x="354" y="426" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Artisan Extra Virgin Olive Oil Trio</text>
+  <text x="354" y="448" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">#HL-2091-F · Food &amp; Gourmet</text>
+  <rect x="664" y="416" width="74" height="28" rx="14" fill="#ECFDF5"/>
+  <text x="701" y="435" text-anchor="middle" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">22</text>
+  <text x="814" y="435" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">5 units</text>
+  <rect x="936" y="416" width="76" height="26" rx="8" fill="#E0F9FF"/>
+  <text x="974" y="433" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Webstore</text>
+  <rect x="1020" y="416" width="54" height="26" rx="8" fill="#F1F5F9"/>
+  <text x="1047" y="433" text-anchor="middle" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">POS</text>
+  <line x1="354" y1="468" x2="1174" y2="468" stroke="#F1F5F9"/>
+
+  <!-- Row 3 -->
+  <text x="354" y="508" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Executive Grazing Platter Box (12)</text>
+  <text x="354" y="530" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">#HL-3105-C · Catering</text>
+  <rect x="664" y="498" width="74" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="701" y="517" text-anchor="middle" fill="#B45309" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">15</text>
+  <text x="814" y="517" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">4 units</text>
+  <rect x="936" y="498" width="76" height="26" rx="8" fill="#E0F9FF"/>
+  <text x="974" y="515" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Webstore</text>
+  <rect x="1020" y="498" width="54" height="26" rx="8" fill="#F1F5F9"/>
+  <text x="1047" y="515" text-anchor="middle" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">POS</text>
+  <line x1="354" y1="550" x2="1174" y2="550" stroke="#F1F5F9"/>
+
+  <!-- Row 4 -->
+  <text x="354" y="590" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Nordic Tech Zip Jacket (6 Colors)</text>
+  <text x="354" y="612" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="12">#HL-4729-1 · Apparel Matrix</text>
+  <rect x="664" y="580" width="74" height="28" rx="14" fill="#ECFDF5"/>
+  <text x="701" y="599" text-anchor="middle" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">24</text>
+  <text x="814" y="599" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">8 units</text>
+  <rect x="936" y="580" width="76" height="26" rx="8" fill="#E0F9FF"/>
+  <text x="974" y="597" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Webstore</text>
+  <rect x="1020" y="580" width="54" height="26" rx="8" fill="#F1F5F9"/>
+  <text x="1047" y="597" text-anchor="middle" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">POS</text>
+  <rect x="1082" y="580" width="72" height="26" rx="8" fill="#FEF3C7"/>
+  <text x="1118" y="597" text-anchor="middle" fill="#92400E" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">Amazon</text>
+</svg>

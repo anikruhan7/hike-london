@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#F1F5F9"/>
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="34" width="1192" height="64" rx="22" fill="#001E37"/>
+  <rect x="44" y="76" width="1192" height="22" fill="#001E37"/>
+  <text x="84" y="74" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">Hike London · Supplier Purchase Orders &amp; Stock Transfers</text>
+  <rect x="1008" y="50" width="194" height="32" rx="16" fill="#01A1C1"/>
+  <text x="1105" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">+ Create Purchase Order</text>
+
+  <!-- Active PO Cards -->
+  <rect x="84" y="132" width="540" height="246" rx="18" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="112" y="158" width="112" height="26" rx="13" fill="#DCFCE7"/>
+  <text x="168" y="176" text-anchor="middle" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">RECEIVING NOW</text>
+  <text x="112" y="218" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">PO-2026-0841 · Botanical Labs UK</text>
+  <text x="112" y="246" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="14">Destination: London Flagship Warehouse · 180 units</text>
+  <rect x="112" y="276" width="480" height="14" rx="7" fill="#E2E8F0"/>
+  <rect x="112" y="276" width="384" height="14" rx="7" fill="#01A1C1"/>
+  <text x="112" y="316" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">144 / 180 scanned via barcode</text>
+  <text x="592" y="316" text-anchor="end" fill="#01A1C1" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">80%</text>
+  <text x="112" y="352" fill="#059669" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">✓ Stock automatically publishes to eCommerce on receipt</text>
+
+  <rect x="656" y="132" width="544" height="246" rx="18" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="684" y="158" width="118" height="26" rx="13" fill="#E0F9FF"/>
+  <text x="743" y="176" text-anchor="middle" fill="#007492" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">BRANCH TRANSFER</text>
+  <text x="684" y="218" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800">TR-419 · London → Manchester</text>
+  <text x="684" y="246" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="14">Rebalancing top-selling apparel &amp; beauty SKUs · 45 units</text>
+  <rect x="684" y="276" width="488" height="14" rx="7" fill="#E2E8F0"/>
+  <rect x="684" y="276" width="488" height="14" rx="7" fill="#10B981"/>
+  <text x="684" y="316" fill="#09152B" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">45 / 45 packed &amp; dispatched</text>
+  <text x="1172" y="316" text-anchor="end" fill="#10B981" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800">100%</text>
+  <text x="684" y="352" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="13">Zero manual spreadsheets · Full branch audit trail</text>
+
+  <!-- Low Stock Reorder Alerts -->
+  <rect x="84" y="408" width="1116" height="240" rx="18" fill="#001E37"/>
+  <text x="116" y="454" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">Automated Low-Stock Reorder Alerts</text>
+  <rect x="116" y="480" width="336" height="136" rx="14" fill="#0E2E4A"/>
+  <text x="138" y="514" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">REORDER TRIGGERED</text>
+  <text x="138" y="544" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Velvet Rose Candle Set</text>
+  <text x="138" y="572" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="13">6 left · Threshold: 10 · Auto PO +40</text>
+  <rect x="474" y="480" width="336" height="136" rx="14" fill="#0E2E4A"/>
+  <text x="496" y="514" fill="#91E8F9" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">REORDER TRIGGERED</text>
+  <text x="496" y="544" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Artisan Olive Oil Trio</text>
+  <text x="496" y="572" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="13">5 left · Threshold: 8 · Auto PO +30</text>
+  <rect x="832" y="480" width="336" height="136" rx="14" fill="#0E2E4A"/>
+  <text x="854" y="514" fill="#34D399" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">MOBILE STOCK TAKE</text>
+  <text x="854" y="544" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">70% Faster Audits</text>
+  <text x="854" y="572" fill="#CBD8E6" font-family="Inter, system-ui, sans-serif" font-size="13">Scan barcodes with instant variance check</text>
+</svg>
