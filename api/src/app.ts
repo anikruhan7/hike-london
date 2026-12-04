@@ -54,6 +54,14 @@ export function createApp() {
     })
   );
 
+  app.get('/', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'hike-london-api',
+      health: '/api/v1/health',
+    });
+  });
+
   app.get('/api/v1/health', async (_req, res) => {
     try {
       const [
