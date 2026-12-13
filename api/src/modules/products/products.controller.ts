@@ -1,15 +1,13 @@
 import crypto from 'node:crypto';
-import { Router } from 'express';
+import { Body, Controller, Get, Inject, Post } from '@nestjs/common';
 import { z } from 'zod';
-import { prisma } from '../../config/database';
+import { PrismaService } from '../../prisma/prisma.service';
 import { HttpError } from '../../middleware/errorHandler';
 import {
   calculateOrderTotals,
   DEFAULT_PROMO_DISCOUNT_RATE,
   roundCurrency,
 } from '../../utils/commerceMath';
-
-const router = Router();
 
 const checkoutSchema = z.object({
   items: z
@@ -26,37 +24,35 @@ const checkoutSchema = z.object({
   paymentMethod: z.enum(['CARD', 'CASH', 'GIFT_CARD']).optional().default('CARD'),
 });
 
-router.get('/', async (_req, res, next) => {
-  try {
-    const products = await prisma.product.findMany({
+@Controller('api/v1/products')
+export class ProductsController {
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+
+  @Get()
+  async list() {
+    const products = await this.prisma.product.findMany({
       include: { store: true },
       orderBy: { sku: 'asc' },
     });
-    res.json(
-      products.map((p) => ({
-        id: p.id,
-        sku: p.sku,
-        name: p.name,
-        category: p.category,
-        price: roundCurrency(p.price),
-        stockOnHand: p.stockOnHand,
-        stockAllocated: p.stockAllocated,
-        loyaltyPoints: p.loyaltyPoints,
-        status: p.status,
-        channels: JSON.parse(p.channelsJson),
-        storeName: p.store.name,
-      }))
-    );
-  } catch (err) {
-    next(err);
+    return products.map((p) => ({
+      id: p.id,
+      sku: p.sku,
+      name: p.name,
+      category: p.category,
+      price: roundCurrency(p.price),
+      stockOnHand: p.stockOnHand,
+      stockAllocated: p.stockAllocated,
+      loyaltyPoints: p.loyaltyPoints,
+      status: p.status,
+      channels: JSON.parse(p.channelsJson),
+      storeName: p.store.name,
+    }));
   }
-});
 
-router.post('/checkout', async (req, res, next) => {
-  try {
-    const parsed = checkoutSchema.parse(req.body);
+  @Post('checkout')
+  async checkout(@Body() body: unknown) {
+    const parsed = checkoutSchema.parse(body);
 
-    // Consolidate duplicate product IDs so quantities are validated and decremented atomically
     const aggregatedQuantities = new Map<string, number>();
     for (const item of parsed.items) {
       aggregatedQuantities.set(
@@ -65,7 +61,7 @@ router.post('/checkout', async (req, res, next) => {
       );
     }
 
-    const result = await prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction(async (tx) => {
       const store = await tx.store.findFirst();
       if (!store) {
         throw new HttpError(503, 'No retail store location is currently configured.');
@@ -84,7 +80,6 @@ router.post('/checkout', async (req, res, next) => {
           throw new HttpError(404, `Product ${productId} could not be found.`);
         }
 
-        // Atomic conditional stock decrement guarantees zero overselling under concurrency
         const updated = await tx.product.updateMany({
           where: {
             id: product.id,
@@ -147,11 +142,5 @@ router.post('/checkout', async (req, res, next) => {
         fulfillment: parsed.fulfillment,
       };
     });
-
-    res.status(201).json(result);
-  } catch (err) {
-    next(err);
   }
-});
-
-export const productsRouter = router;
+}

@@ -2,13 +2,13 @@
 
 *Smart Technology, Stronger Business*
 
-A full-stack B2B SaaS platform, interactive E-commerce & Cloud POS demo suite, and dynamic Personal Admin CMS built with **Next.js 15 (App Router)**, **React 19**, **Tailwind CSS**, **Express.js**, **Prisma ORM**, and **PostgreSQL 18**.
+A full-stack B2B SaaS platform and dynamic Personal Admin CMS built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, **NestJS**, **Prisma ORM**, and **PostgreSQL (Supabase)**.
 
 ## Architecture
 
 ```text
 hike-london/
-├── api/          # Express + TypeScript + Prisma ORM REST API (Port 4000)
+├── api/          # NestJS + TypeScript + Prisma ORM REST API (Port 4000)
 ├── web/          # Next.js 15 App Router Frontend + Tailwind + shadcn/ui (Port 3000)
 ├── shared/       # Shared TypeScript DTOs & deterministic integer-pence math engine
 ├── backups/      # PostgreSQL backup script (SQL dumps ignored via .gitignore)

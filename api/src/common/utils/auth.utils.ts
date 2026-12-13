@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { NextFunction, Request, Response } from 'express';
-import { env } from '../config/env';
+import type { Request, Response } from 'express';
+import { env } from '../../config/env';
 
 export type UserRole = 'ADMIN' | 'USER';
 
@@ -13,30 +13,20 @@ export interface AdminTokenPayload {
   exp: number;
 }
 
-declare global {
-  namespace Express {
-    interface Request {
-      authUser?: AdminTokenPayload;
-    }
-  }
+export interface AuthenticatedRequest extends Request {
+  authUser?: AdminTokenPayload;
 }
 
 export const ADMIN_COOKIE_NAME = 'hl_admin_session';
 const TOKEN_TTL_SECONDS = 12 * 60 * 60; // 12 hours
 const TOKEN_TTL_MS = TOKEN_TTL_SECONDS * 1000;
 
-/**
- * Hashes a password using scrypt with a unique random 16-byte salt.
- */
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
   const derivedKey = crypto.scryptSync(password, salt, 64).toString('hex');
   return `${salt}:${derivedKey}`;
 }
 
-/**
- * Verifies a password against a stored scrypt hash in constant time.
- */
 export function verifyPassword(password: string, storedHash: string): boolean {
   const parts = storedHash.split(':');
   if (parts.length !== 2) return false;
@@ -115,14 +105,6 @@ export function verifyAuthToken(token: string): AdminTokenPayload | null {
   }
 }
 
-export function verifyAdminToken(token: string): AdminTokenPayload | null {
-  const payload = verifyAuthToken(token);
-  if (!payload || payload.role !== 'ADMIN') {
-    return null;
-  }
-  return payload;
-}
-
 export function parseCookieHeader(cookieHeader?: string): Record<string, string> {
   if (!cookieHeader) return {};
   const result: Record<string, string> = {};
@@ -185,30 +167,4 @@ export function clearAdminSessionCookie(req: Request, res: Response): void {
     directives.push('Secure');
   }
   res.setHeader('Set-Cookie', directives.join('; '));
-}
-
-export function requireAuth(req: Request, res: Response, next: NextFunction) {
-  const token = extractBearerToken(req);
-  const payload = token ? verifyAuthToken(token) : null;
-  if (!payload) {
-    res.status(401).json({ error: 'Unauthorized: please sign in first.' });
-    return;
-  }
-  req.authUser = payload;
-  next();
-}
-
-export function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
-  const token = extractBearerToken(req);
-  const payload = token ? verifyAuthToken(token) : null;
-  if (!payload) {
-    res.status(401).json({ error: 'Unauthorized: please sign in.' });
-    return;
-  }
-  if (payload.role !== 'ADMIN') {
-    res.status(403).json({ error: 'Forbidden: administrator access required.' });
-    return;
-  }
-  req.authUser = payload;
-  next();
 }

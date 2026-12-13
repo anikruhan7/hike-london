@@ -1,3 +1,4 @@
-import app from '../src/app';
+import 'reflect-metadata';
+import { nestVercelHandler } from '../src/bootstrap';
 
-export default app;
+export default nestVercelHandler;

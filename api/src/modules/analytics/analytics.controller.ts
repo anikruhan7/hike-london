@@ -1,13 +1,22 @@
-import { Router } from 'express';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Post,
+  Query,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import type { Response } from 'express';
 import { z } from 'zod';
-import { prisma } from '../../config/database';
-import { requireAdminAuth } from '../../middleware/adminAuth';
-import { createRateLimiter, sanitizePlainText } from '../../middleware/security';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
+import { createRateLimitGuard } from '../../common/guards/rate-limit.guard';
+import { sanitizePlainText } from '../../middleware/security';
 import { roundCurrency } from '../../utils/commerceMath';
 
-const router = Router();
-
-const visitRateLimiter = createRateLimiter({
+const VisitRateLimitGuard = createRateLimitGuard({
   windowMs: 60 * 1000,
   maxRequests: 120,
 });
@@ -32,8 +41,8 @@ const visitSchema = z.object({
 const PAGE_LABELS: Record<string, string> = {
   '/': 'Homepage',
   '/pricing': 'Pricing (60% OFF)',
-  '/demo-ecommerce': 'E-commerce Sandbox',
-  '/demo-pos': 'POS Sandbox',
+  '/demo-ecommerce': 'E-commerce Demo',
+  '/demo-pos': 'POS Demo',
   '/roi-calculator': 'ROI Calculator',
   '/blog': 'Blog & Insights',
   '/partners': 'Partners',
@@ -83,10 +92,14 @@ function formatDayLabel(d: Date): string {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
 
-// Public non-blocking visitor event endpoint (ignores /admin paths)
-router.post('/visit', visitRateLimiter, async (req, res, next) => {
-  try {
-    const parsed = visitSchema.parse(req.body);
+@Controller('api/v1/analytics')
+export class AnalyticsController {
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+
+  @Post('visit')
+  @UseGuards(VisitRateLimitGuard)
+  async recordVisit(@Body() body: unknown, @Res() res: Response) {
+    const parsed = visitSchema.parse(body);
     const cleanPath = parsed.path.split('?')[0].slice(0, 180);
     if (cleanPath.startsWith('/admin') || cleanPath.startsWith('/api')) {
       res.status(204).end();
@@ -103,7 +116,7 @@ router.post('/visit', visitRateLimiter, async (req, res, next) => {
       }
     }
 
-    await prisma.pageVisit.create({
+    await this.prisma.pageVisit.create({
       data: {
         path: cleanPath,
         visitorId: parsed.visitorId,
@@ -113,16 +126,15 @@ router.post('/visit', visitRateLimiter, async (req, res, next) => {
     });
 
     res.status(201).json({ recorded: true });
-  } catch (err) {
-    next(err);
   }
-});
 
-// Admin-only live analytics summary for charts & dashboard KPIs
-router.get('/summary', requireAdminAuth, async (req, res, next) => {
-  try {
-    const rawDays = Number(req.query.days ?? 14);
-    const rangeDays = Number.isFinite(rawDays) ? Math.min(90, Math.max(7, Math.round(rawDays))) : 14;
+  @Get('summary')
+  @UseGuards(AdminAuthGuard)
+  async summary(@Query('days') rawDaysParam?: string) {
+    const rawDays = Number(rawDaysParam ?? 14);
+    const rangeDays = Number.isFinite(rawDays)
+      ? Math.min(90, Math.max(7, Math.round(rawDays)))
+      : 14;
 
     const now = new Date();
     const startDate = new Date(now);
@@ -132,20 +144,19 @@ router.get('/summary', requireAdminAuth, async (req, res, next) => {
     const todayKey = formatDayKey(now);
 
     const [visits, demoRequests, userCount, transactions] = await Promise.all([
-      prisma.pageVisit.findMany({
+      this.prisma.pageVisit.findMany({
         where: { createdAt: { gte: startDate } },
         orderBy: { createdAt: 'desc' },
       }),
-      prisma.demoRequest.findMany({
+      this.prisma.demoRequest.findMany({
         orderBy: { createdAt: 'desc' },
       }),
-      prisma.adminUser.count(),
-      prisma.posTransaction.findMany({
+      this.prisma.adminUser.count(),
+      this.prisma.posTransaction.findMany({
         select: { total: true },
       }),
     ]);
 
-    // Build daily buckets cleanly for the full date window
     const dayMap = new Map<
       string,
       { date: string; label: string; views: number; visitorsSet: Set<string>; demos: number }
@@ -255,7 +266,7 @@ router.get('/summary', requireAdminAuth, async (req, res, next) => {
       createdAt: v.createdAt.toISOString(),
     }));
 
-    res.json({
+    return {
       rangeDays,
       totals: {
         pageViews: totalViews,
@@ -272,10 +283,6 @@ router.get('/summary', requireAdminAuth, async (req, res, next) => {
       deviceBreakdown,
       trafficSources,
       recentVisits,
-    });
-  } catch (err) {
-    next(err);
+    };
   }
-});
-
-export const analyticsRouter = router;
+}

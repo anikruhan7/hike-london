@@ -1,17 +1,22 @@
-import { Router } from 'express';
-import { z } from 'zod';
-import { prisma } from '../../config/database';
-import { requireAdminAuth } from '../../middleware/adminAuth';
 import {
-  createRateLimiter,
-  getRouteParam,
-  sanitizePlainText,
-  validateRouteParam,
-} from '../../middleware/security';
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import { z } from 'zod';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
+import { createRateLimitGuard } from '../../common/guards/rate-limit.guard';
+import { SafeParamPipe } from '../../common/pipes/safe-param.pipe';
+import { sanitizePlainText } from '../../middleware/security';
 
-const router = Router();
-
-const demoSubmitLimiter = createRateLimiter({
+const DemoSubmitRateLimitGuard = createRateLimitGuard({
   windowMs: 10 * 60 * 1000,
   maxRequests: 25,
   message: 'Too many demo submissions. Please wait a few minutes before retrying.',
@@ -39,23 +44,24 @@ const updateStatusSchema = z.object({
   status: z.enum(['NEW', 'SCHEDULED', 'COMPLETED', 'CANCELLED']),
 });
 
-// Protected: customer contact PII is only visible to authenticated Admins
-router.get('/', requireAdminAuth, async (_req, res, next) => {
-  try {
-    const requests = await prisma.demoRequest.findMany({
+@Controller('api/v1/demo-requests')
+export class DemoRequestsController {
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+
+  @Get()
+  @UseGuards(AdminAuthGuard)
+  async list() {
+    return this.prisma.demoRequest.findMany({
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
-    res.json(requests);
-  } catch (err) {
-    next(err);
   }
-});
 
-router.post('/', demoSubmitLimiter, async (req, res, next) => {
-  try {
-    const parsed = createDemoSchema.parse(req.body);
-    const created = await prisma.demoRequest.create({
+  @Post()
+  @UseGuards(DemoSubmitRateLimitGuard)
+  async create(@Body() body: unknown) {
+    const parsed = createDemoSchema.parse(body);
+    return this.prisma.demoRequest.create({
       data: {
         fullName: sanitizePlainText(parsed.fullName),
         workEmail: parsed.workEmail.toLowerCase(),
@@ -69,34 +75,22 @@ router.post('/', demoSubmitLimiter, async (req, res, next) => {
         source: sanitizePlainText(parsed.source),
       },
     });
-    res.status(201).json(created);
-  } catch (err) {
-    next(err);
   }
-});
 
-router.patch('/:id', requireAdminAuth, validateRouteParam('id'), async (req, res, next) => {
-  try {
-    const id = getRouteParam(req, 'id');
-    const parsed = updateStatusSchema.parse(req.body);
-    const updated = await prisma.demoRequest.update({
+  @Patch(':id')
+  @UseGuards(AdminAuthGuard)
+  async updateStatus(@Param('id', SafeParamPipe) id: string, @Body() body: unknown) {
+    const parsed = updateStatusSchema.parse(body);
+    return this.prisma.demoRequest.update({
       where: { id },
       data: { status: parsed.status },
     });
-    res.json(updated);
-  } catch (err) {
-    next(err);
   }
-});
 
-router.delete('/:id', requireAdminAuth, validateRouteParam('id'), async (req, res, next) => {
-  try {
-    const id = getRouteParam(req, 'id');
-    await prisma.demoRequest.delete({ where: { id } });
-    res.json({ deleted: true, id });
-  } catch (err) {
-    next(err);
+  @Delete(':id')
+  @UseGuards(AdminAuthGuard)
+  async remove(@Param('id', SafeParamPipe) id: string) {
+    await this.prisma.demoRequest.delete({ where: { id } });
+    return { deleted: true, id };
   }
-});
-
-export const demoRequestsRouter = router;
+}

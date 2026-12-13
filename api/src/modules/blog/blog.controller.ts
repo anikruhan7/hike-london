@@ -1,15 +1,20 @@
-import { Router } from 'express';
-import { z } from 'zod';
-import { prisma } from '../../config/database';
-import { requireAdminAuth } from '../../middleware/adminAuth';
 import {
-  getRouteParam,
-  isSafeMediaUrl,
-  sanitizePlainText,
-  validateRouteParam,
-} from '../../middleware/security';
-
-const router = Router();
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Inject,
+  NotFoundException,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
+import { z } from 'zod';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
+import { SafeParamPipe } from '../../common/pipes/safe-param.pipe';
+import { isSafeMediaUrl, sanitizePlainText } from '../../middleware/security';
 
 const blogInputSchema = z.object({
   title: z.string().trim().min(3, 'Title must be at least 3 characters').max(180),
@@ -68,45 +73,42 @@ function toBlogDto(post: {
   };
 }
 
-router.get('/', async (_req, res, next) => {
-  try {
-    const posts = await prisma.blogPost.findMany({
+@Controller('api/v1/blog')
+export class BlogController {
+  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+
+  @Get()
+  async list() {
+    const posts = await this.prisma.blogPost.findMany({
       include: { tags: true },
       orderBy: { publishedAt: 'desc' },
     });
-    res.json(posts.map(toBlogDto));
-  } catch (err) {
-    next(err);
+    return posts.map(toBlogDto);
   }
-});
 
-router.get('/:slug', validateRouteParam('slug'), async (req, res, next) => {
-  try {
-    const slug = getRouteParam(req, 'slug');
-    const post = await prisma.blogPost.findUnique({
+  @Get(':slug')
+  async getBySlug(@Param('slug', SafeParamPipe) slug: string) {
+    const post = await this.prisma.blogPost.findUnique({
       where: { slug },
       include: { tags: true },
     });
     if (!post) {
-      res.status(404).json({ error: 'Blog post not found' });
-      return;
+      throw new NotFoundException({ error: 'Blog post not found' });
     }
-    res.json(toBlogDto(post));
-  } catch (err) {
-    next(err);
+    return toBlogDto(post);
   }
-});
 
-router.post('/', requireAdminAuth, async (req, res, next) => {
-  try {
-    const parsed = blogInputSchema.parse(req.body);
+  @Post()
+  @UseGuards(AdminAuthGuard)
+  async create(@Body() body: unknown) {
+    const parsed = blogInputSchema.parse(body);
     let baseSlug = parsed.slug ? slugify(parsed.slug) : slugify(parsed.title);
     if (!baseSlug) baseSlug = `post-${Date.now()}`;
 
-    const existing = await prisma.blogPost.findUnique({ where: { slug: baseSlug } });
+    const existing = await this.prisma.blogPost.findUnique({ where: { slug: baseSlug } });
     const finalSlug = existing ? `${baseSlug}-${Date.now().toString().slice(-4)}` : baseSlug;
 
-    const created = await prisma.blogPost.create({
+    const created = await this.prisma.blogPost.create({
       data: {
         slug: finalSlug,
         title: sanitizePlainText(parsed.title),
@@ -123,17 +125,14 @@ router.post('/', requireAdminAuth, async (req, res, next) => {
       },
       include: { tags: true },
     });
-    res.status(201).json(toBlogDto(created));
-  } catch (err) {
-    next(err);
+    return toBlogDto(created);
   }
-});
 
-router.put('/:id', requireAdminAuth, validateRouteParam('id'), async (req, res, next) => {
-  try {
-    const id = getRouteParam(req, 'id');
-    const parsed = blogInputSchema.parse(req.body);
-    const updated = await prisma.$transaction(async (tx) => {
+  @Put(':id')
+  @UseGuards(AdminAuthGuard)
+  async update(@Param('id', SafeParamPipe) id: string, @Body() body: unknown) {
+    const parsed = blogInputSchema.parse(body);
+    const updated = await this.prisma.$transaction(async (tx) => {
       await tx.blogTag.deleteMany({ where: { postId: id } });
       return tx.blogPost.update({
         where: { id },
@@ -154,20 +153,13 @@ router.put('/:id', requireAdminAuth, validateRouteParam('id'), async (req, res, 
         include: { tags: true },
       });
     });
-    res.json(toBlogDto(updated));
-  } catch (err) {
-    next(err);
+    return toBlogDto(updated);
   }
-});
 
-router.delete('/:id', requireAdminAuth, validateRouteParam('id'), async (req, res, next) => {
-  try {
-    const id = getRouteParam(req, 'id');
-    await prisma.blogPost.delete({ where: { id } });
-    res.json({ deleted: true, id });
-  } catch (err) {
-    next(err);
+  @Delete(':id')
+  @UseGuards(AdminAuthGuard)
+  async remove(@Param('id', SafeParamPipe) id: string) {
+    await this.prisma.blogPost.delete({ where: { id } });
+    return { deleted: true, id };
   }
-});
-
-export const blogRouter = router;
+}

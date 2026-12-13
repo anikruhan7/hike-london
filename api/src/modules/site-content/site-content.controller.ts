@@ -1,15 +1,25 @@
-import { Router } from 'express';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Inject,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
 import { z } from 'zod';
-import { prisma } from '../../config/database';
-import { requireAdminAuth } from '../../middleware/adminAuth';
-import { getRouteParam, sanitizePlainText } from '../../middleware/security';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
+import { sanitizePlainText } from '../../middleware/security';
 import {
   DEFAULT_SITE_CONTENT,
   SITE_CONTENT_KEYS,
   type SiteContentKey,
 } from './siteContent.defaults';
-
-const router = Router();
+import { SiteContentService } from './site-content.service';
 
 const cleanStr = (max = 500) =>
   z
@@ -104,75 +114,49 @@ const sectionSchemas: Record<SiteContentKey, z.ZodTypeAny> = {
       .string()
       .trim()
       .max(500)
-      .refine((v) => v === '' || /^https?:\/\//i.test(v) || /^[a-zA-Z0-9_-]{11}$/.test(v), 'Invalid YouTube URL'),
+      .refine(
+        (v) => v === '' || /^https?:\/\//i.test(v) || /^[a-zA-Z0-9_-]{11}$/.test(v),
+        'Invalid YouTube URL'
+      ),
   }),
 };
 
-export async function getMergedSiteContent() {
-  const rows = await prisma.siteContent.findMany();
-  const merged: Record<string, unknown> = structuredClone(DEFAULT_SITE_CONTENT);
-  for (const row of rows) {
-    if (SITE_CONTENT_KEYS.includes(row.key as SiteContentKey)) {
-      try {
-        const parsed = JSON.parse(row.valueJson);
-        const defVal = merged[row.key];
-        if (
-          parsed &&
-          typeof parsed === 'object' &&
-          !Array.isArray(parsed) &&
-          defVal &&
-          typeof defVal === 'object' &&
-          !Array.isArray(defVal)
-        ) {
-          merged[row.key] = { ...defVal, ...parsed };
-        } else {
-          merged[row.key] = parsed;
-        }
-      } catch {
-        // Keep clean default on malformed JSON
-      }
-    }
-  }
-  return merged as typeof DEFAULT_SITE_CONTENT;
-}
+@Controller('api/v1/site-content')
+export class SiteContentController {
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(SiteContentService) private readonly siteContentService: SiteContentService
+  ) {}
 
-router.get('/', async (_req, res, next) => {
-  try {
-    const content = await getMergedSiteContent();
-    res.json(content);
-  } catch (err) {
-    next(err);
+  @Get()
+  async getAll() {
+    return this.siteContentService.getMergedSiteContent();
   }
-});
 
-router.put('/:key', requireAdminAuth, async (req, res, next) => {
-  try {
-    const key = getRouteParam(req, 'key') as SiteContentKey;
+  @Put(':key')
+  @UseGuards(AdminAuthGuard)
+  async updateOne(@Param('key') rawKey: string, @Body() body: unknown) {
+    const key = rawKey as SiteContentKey;
     if (!SITE_CONTENT_KEYS.includes(key)) {
-      res.status(400).json({ error: 'Unknown content section key.' });
-      return;
+      throw new BadRequestException({ error: 'Unknown content section key.' });
     }
 
-    const parsed = sectionSchemas[key].parse(req.body);
-    await prisma.siteContent.upsert({
+    const parsed = sectionSchemas[key].parse(body);
+    await this.prisma.siteContent.upsert({
       where: { key },
       update: { valueJson: JSON.stringify(parsed) },
       create: { key, valueJson: JSON.stringify(parsed) },
     });
 
-    const content = await getMergedSiteContent();
-    res.json({ updatedKey: key, content });
-  } catch (err) {
-    next(err);
+    const content = await this.siteContentService.getMergedSiteContent();
+    return { updatedKey: key, content };
   }
-});
 
-router.put('/', requireAdminAuth, async (req, res, next) => {
-  try {
-    const body = req.body as Record<string, unknown>;
+  @Put()
+  @UseGuards(AdminAuthGuard)
+  async updateMany(@Body() body: Record<string, unknown>) {
     if (!body || typeof body !== 'object') {
-      res.status(400).json({ error: 'Invalid site content payload.' });
-      return;
+      throw new BadRequestException({ error: 'Invalid site content payload.' });
     }
 
     const updates: { key: SiteContentKey; valueJson: string }[] = [];
@@ -184,13 +168,12 @@ router.put('/', requireAdminAuth, async (req, res, next) => {
     }
 
     if (updates.length === 0) {
-      res.status(400).json({ error: 'No valid sections provided to update.' });
-      return;
+      throw new BadRequestException({ error: 'No valid sections provided to update.' });
     }
 
-    await prisma.$transaction(
+    await this.prisma.$transaction(
       updates.map((u) =>
-        prisma.siteContent.upsert({
+        this.prisma.siteContent.upsert({
           where: { key: u.key },
           update: { valueJson: u.valueJson },
           create: { key: u.key, valueJson: u.valueJson },
@@ -198,28 +181,23 @@ router.put('/', requireAdminAuth, async (req, res, next) => {
       )
     );
 
-    const content = await getMergedSiteContent();
-    res.json({ updatedCount: updates.length, content });
-  } catch (err) {
-    next(err);
+    const content = await this.siteContentService.getMergedSiteContent();
+    return { updatedCount: updates.length, content };
   }
-});
 
-router.post('/reset', requireAdminAuth, async (_req, res, next) => {
-  try {
-    await prisma.$transaction(
+  @Post('reset')
+  @HttpCode(200)
+  @UseGuards(AdminAuthGuard)
+  async reset() {
+    await this.prisma.$transaction(
       SITE_CONTENT_KEYS.map((key) =>
-        prisma.siteContent.upsert({
+        this.prisma.siteContent.upsert({
           where: { key },
           update: { valueJson: JSON.stringify(DEFAULT_SITE_CONTENT[key]) },
           create: { key, valueJson: JSON.stringify(DEFAULT_SITE_CONTENT[key]) },
         })
       )
     );
-    res.json({ reset: true, content: DEFAULT_SITE_CONTENT });
-  } catch (err) {
-    next(err);
+    return { reset: true, content: DEFAULT_SITE_CONTENT };
   }
-});
-
-export const siteContentRouter = router;
+}

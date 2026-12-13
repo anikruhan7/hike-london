@@ -1,15 +1,21 @@
-import { Router } from 'express';
-import { prisma } from '../../config/database';
-import { requireAdminAuth } from '../../middleware/adminAuth';
-import { getRouteParam } from '../../middleware/security';
-import { getMergedSiteContent } from '../site-content/siteContent.routes';
-
-const router = Router();
+import {
+  Controller,
+  Get,
+  Inject,
+  NotFoundException,
+  Param,
+  Query,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import type { Response } from 'express';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
+import { SiteContentService } from '../site-content/site-content.service';
 
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return '';
   let str = String(value);
-  // Prevent CSV formula injection in spreadsheet apps
   if (/^[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }
@@ -27,20 +33,32 @@ function toCsv(headers: string[], rows: Record<string, unknown>[]): string {
   return [headerLine, ...dataLines].join('\r\n');
 }
 
-router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
-  try {
-    const dataset = getRouteParam(req, 'dataset').toLowerCase();
-    const format = String(req.query.format || 'csv').toLowerCase() === 'json' ? 'json' : 'csv';
+@Controller('api/v1/exports')
+@UseGuards(AdminAuthGuard)
+export class ExportsController {
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(SiteContentService) private readonly siteContentService: SiteContentService
+  ) {}
+
+  @Get(':dataset')
+  async exportDataset(
+    @Param('dataset') rawDataset: string,
+    @Query('format') rawFormat: string | undefined,
+    @Res() res: Response
+  ) {
+    const dataset = (rawDataset || '').toLowerCase();
+    const format = String(rawFormat || 'csv').toLowerCase() === 'json' ? 'json' : 'csv';
     const stamp = new Date().toISOString().slice(0, 10);
 
     if (dataset === 'site-content') {
       const [siteContent, solutions, industries, clients, partners, pricing] = await Promise.all([
-        getMergedSiteContent(),
-        prisma.solution.findMany({ orderBy: { sortOrder: 'asc' } }),
-        prisma.industry.findMany({ orderBy: { sortOrder: 'asc' } }),
-        prisma.clientLogo.findMany({ orderBy: { sortOrder: 'asc' } }),
-        prisma.partner.findMany(),
-        prisma.pricingPlan.findMany({ orderBy: { sortOrder: 'asc' } }),
+        this.siteContentService.getMergedSiteContent(),
+        this.prisma.solution.findMany({ orderBy: { sortOrder: 'asc' } }),
+        this.prisma.industry.findMany({ orderBy: { sortOrder: 'asc' } }),
+        this.prisma.clientLogo.findMany({ orderBy: { sortOrder: 'asc' } }),
+        this.prisma.partner.findMany(),
+        this.prisma.pricingPlan.findMany({ orderBy: { sortOrder: 'asc' } }),
       ]);
       const payload = {
         exportedAt: new Date().toISOString(),
@@ -64,7 +82,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
     let rows: Record<string, unknown>[] = [];
 
     if (dataset === 'demos') {
-      const list = await prisma.demoRequest.findMany({ orderBy: { createdAt: 'desc' } });
+      const list = await this.prisma.demoRequest.findMany({ orderBy: { createdAt: 'desc' } });
       headers = [
         'id',
         'fullName',
@@ -94,7 +112,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         createdAt: d.createdAt.toISOString(),
       }));
     } else if (dataset === 'users') {
-      const list = await prisma.adminUser.findMany({
+      const list = await this.prisma.adminUser.findMany({
         orderBy: { createdAt: 'desc' },
         select: {
           id: true,
@@ -117,7 +135,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         createdAt: u.createdAt.toISOString(),
       }));
     } else if (dataset === 'visitors') {
-      const list = await prisma.pageVisit.findMany({
+      const list = await this.prisma.pageVisit.findMany({
         orderBy: { createdAt: 'desc' },
         take: 5000,
       });
@@ -131,7 +149,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         createdAt: v.createdAt.toISOString(),
       }));
     } else if (dataset === 'blogs') {
-      const list = await prisma.blogPost.findMany({
+      const list = await this.prisma.blogPost.findMany({
         orderBy: { publishedAt: 'desc' },
         include: { tags: true },
       });
@@ -160,7 +178,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         publishedAt: b.publishedAt.toISOString(),
       }));
     } else if (dataset === 'pricing') {
-      const list = await prisma.pricingPlan.findMany({ orderBy: { sortOrder: 'asc' } });
+      const list = await this.prisma.pricingPlan.findMany({ orderBy: { sortOrder: 'asc' } });
       headers = [
         'packCode',
         'name',
@@ -188,7 +206,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         ctaLabel: p.ctaLabel,
       }));
     } else if (dataset === 'orders') {
-      const list = await prisma.posTransaction.findMany({
+      const list = await this.prisma.posTransaction.findMany({
         orderBy: { createdAt: 'desc' },
         include: { items: true, store: true },
       });
@@ -215,8 +233,7 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         createdAt: o.createdAt.toISOString(),
       }));
     } else {
-      res.status(404).json({ error: 'Unknown export dataset.' });
-      return;
+      throw new NotFoundException({ error: 'Unknown export dataset.' });
     }
 
     if (format === 'json') {
@@ -225,7 +242,9 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
         'Content-Disposition',
         `attachment; filename="hike-london-${dataset}-${stamp}.json"`
       );
-      res.send(JSON.stringify({ exportedAt: new Date().toISOString(), count: rows.length, rows }, null, 2));
+      res.send(
+        JSON.stringify({ exportedAt: new Date().toISOString(), count: rows.length, rows }, null, 2)
+      );
       return;
     }
 
@@ -236,9 +255,5 @@ router.get('/:dataset', requireAdminAuth, async (req, res, next) => {
       `attachment; filename="hike-london-${dataset}-${stamp}.csv"`
     );
     res.send('\uFEFF' + csv);
-  } catch (err) {
-    next(err);
   }
-});
-
-export const exportsRouter = router;
+}
