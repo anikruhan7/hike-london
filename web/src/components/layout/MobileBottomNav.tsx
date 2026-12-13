@@ -3,13 +3,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, MonitorSmartphone, ShoppingBag, Tag, User } from 'lucide-react';
+import { Home, Layers, Mail, Tag, User } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/', icon: Home, exact: true },
-  { label: 'E-com', href: '/demo-ecommerce', icon: ShoppingBag, exact: false },
-  { label: 'POS', href: '/demo-pos', icon: MonitorSmartphone, exact: false },
+  { label: 'Solutions', href: '/solutions/ecommerce', icon: Layers, exact: false },
   { label: 'Pricing', href: '/pricing', icon: Tag, exact: false },
+  { label: 'Contact', href: '/contact', icon: Mail, exact: false },
   { label: 'Account', href: '/account', icon: User, exact: false },
 ];
 

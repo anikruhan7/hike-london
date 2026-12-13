@@ -29,8 +29,6 @@ const FOOTER_INDUSTRIES = [
 ];
 
 const FOOTER_PLATFORM = [
-  { label: 'Live E-commerce Sandbox', href: '/demo-ecommerce' },
-  { label: 'Live POS Sandbox', href: '/demo-pos' },
   { label: 'Pricing (60% OFF)', href: '/pricing' },
   { label: 'ROI Calculator', href: '/roi-calculator' },
   { label: 'Blog & Insights', href: '/blog' },
@@ -42,6 +40,7 @@ export function Footer() {
   const { content } = useSiteContent();
   const cf = content.contactFooter;
   const phoneHref = `tel:${cf.phone.replace(/[^+\d]/g, '')}`;
+  const facebookUrl = cf.facebookUrl || 'https://www.facebook.com/hikelondonlimited';
 
   return (
     <footer className="bg-[#061224] text-white border-t border-white/10">
@@ -78,6 +77,22 @@ export function Footer() {
               <p className="text-[11px] text-slate-400 pt-1.5 border-t border-white/10">
                 {cf.hours}
               </p>
+              {facebookUrl && (
+                <div className="pt-2 border-t border-white/10">
+                  <a
+                    href={facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Hike London on Facebook"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#1877F2]/20 border border-[#1877F2]/40 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1877F2] transition-colors"
+                  >
+                    <svg className="h-3.5 w-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                    Follow Hike London on Facebook
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 

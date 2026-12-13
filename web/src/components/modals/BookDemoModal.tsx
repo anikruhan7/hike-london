@@ -23,6 +23,7 @@ interface BookDemoModalProps {
 const BASE_INTEREST_OPTIONS = [
   'Only E-commerce',
   'POS & E-commerce',
+  'Elite Plan (All AI Automations Free)',
   'Point of Sale',
   'Inventory Management',
   'Lifetime Package (One-Time)',
@@ -201,7 +202,7 @@ export function BookDemoModal({
                   <label className="text-xs font-medium text-[#334155]">Phone number</label>
                   <Input
                     type="tel"
-                    placeholder="+44 20 7946 0192"
+                    placeholder="+44 7778 607131"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />

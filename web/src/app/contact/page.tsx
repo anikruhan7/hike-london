@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Calendar, CheckCircle2, Clock, Loader2, Mail, Phone } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { apiClient } from '@/lib/api-client';
 import { useSiteContent } from '@/components/providers/SiteContentContext';
 import { Card } from '@/components/ui/card';
@@ -20,6 +20,8 @@ const TIME_SLOTS = [
 export default function ContactPage() {
   const { content } = useSiteContent();
   const cf = content.contactFooter;
+  const phoneHref = `tel:${cf.phone.replace(/[^+\d]/g, '')}`;
+  const facebookUrl = cf.facebookUrl || 'https://www.facebook.com/hikelondonlimited';
   const todayIso = useMemo(() => new Date().toISOString().split('T')[0], []);
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
@@ -85,39 +87,51 @@ export default function ContactPage() {
         <div className="em-container grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-5">
             <Card className="p-7 space-y-4">
-              <h2 className="text-xl font-semibold text-[#051B38]">Sales Enquiries</h2>
+              <h2 className="text-xl font-semibold text-[#051B38]">Sales &amp; Support Enquiries</h2>
               <p className="text-sm text-[#475569]">
-                Looking for unified E-commerce, POS, and inventory software for your brand?
+                Looking for unified E-commerce, cloud POS, AI automation, or inventory software for
+                your brand? Connect with our London team directly.
               </p>
-              <div className="space-y-2.5 text-sm text-[#051B38]">
-                <p className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#00A88F]" /> {cf.phone}
+              <div className="space-y-3 text-sm text-[#051B38]">
+                <a
+                  href={phoneHref}
+                  className="flex items-center gap-2.5 font-medium hover:text-[#007F6B] transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-[#00A88F] shrink-0" /> {cf.phone}
+                </a>
+                <a
+                  href={`mailto:${cf.email}`}
+                  className="flex items-center gap-2.5 font-medium hover:text-[#007F6B] transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-[#00A88F] shrink-0" /> {cf.email}
+                </a>
+                <p className="flex items-start gap-2.5">
+                  <MapPin className="h-4 w-4 text-[#00A88F] shrink-0 mt-0.5" />
+                  <span>{cf.address}</span>
                 </p>
-                <p className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#00A88F]" /> {cf.email}
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Clock className="h-4 w-4 text-[#00A88F]" /> {cf.hours}
+                <p className="flex items-center gap-2.5 text-[#475569]">
+                  <Clock className="h-4 w-4 text-[#00A88F] shrink-0" /> {cf.hours}
                 </p>
               </div>
             </Card>
 
             <Card className="p-7 space-y-4">
-              <h2 className="text-xl font-semibold text-[#051B38]">Customer Support</h2>
+              <h2 className="text-xl font-semibold text-[#051B38]">Connect on Facebook</h2>
               <p className="text-sm text-[#475569]">
-                Need assistance with your online store, inventory sync, or POS setup?
+                Follow Hike London Limited on Facebook for product launches, live E-commerce
+                showcases, and special offers, or message our team anytime.
               </p>
-              <div className="space-y-2.5 text-sm text-[#051B38]">
-                <p className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#00A88F]" /> +44 20 7946 0824
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#00A88F]" /> support@hikelondon.co.uk
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Clock className="h-4 w-4 text-[#00A88F]" /> Mon–Fri 08:30–19:00 · Sat 11:00–19:00
-                </p>
-              </div>
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#1877F2] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1464CC] transition-colors shadow-xs"
+              >
+                <svg className="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                facebook.com/hikelondonlimited
+              </a>
             </Card>
           </div>
 
@@ -178,7 +192,7 @@ export default function ContactPage() {
                     <label className="text-xs font-medium text-[#334155]">Phone</label>
                     <Input
                       type="tel"
-                      placeholder="+44 20 7946 0192"
+                      placeholder="+44 7778 607131"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />

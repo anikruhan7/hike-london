@@ -31,8 +31,6 @@ const INDUSTRIES_LINKS = [
 ];
 
 const RESOURCES_LINKS = [
-  { label: 'Live E-commerce Sandbox', href: '/demo-ecommerce' },
-  { label: 'Live POS Sandbox', href: '/demo-pos' },
   { label: 'ROI Calculator', href: '/roi-calculator' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact' },
@@ -281,24 +279,10 @@ export function Navbar() {
 
           <div className="space-y-2.5">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#00A88F]">
-              Explore &amp; Sandboxes
+              Explore &amp; Resources
             </p>
             <div className="grid grid-cols-2 gap-2 text-sm font-medium">
-              <Link
-                href="/demo-ecommerce"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg bg-[#E6FAF6] px-3 py-2.5 text-[#006E5E] font-semibold"
-              >
-                E-commerce Sandbox
-              </Link>
-              <Link
-                href="/demo-pos"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg bg-[#F6FAFB] px-3 py-2.5 text-[#051B38]"
-              >
-                POS Sandbox
-              </Link>
-              <Link href="/pricing" onClick={() => setMobileOpen(false)} className="rounded-lg bg-[#F6FAFB] px-3 py-2.5 text-[#051B38]">
+              <Link href="/pricing" onClick={() => setMobileOpen(false)} className="rounded-lg bg-[#E6FAF6] px-3 py-2.5 text-[#006E5E] font-semibold">
                 Pricing (60% OFF)
               </Link>
               <Link href="/partners" onClick={() => setMobileOpen(false)} className="rounded-lg bg-[#F6FAFB] px-3 py-2.5 text-[#051B38]">

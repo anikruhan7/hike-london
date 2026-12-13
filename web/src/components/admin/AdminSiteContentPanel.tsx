@@ -717,6 +717,19 @@ export function AdminSiteContentPanel({
               </div>
             </div>
             <div className="space-y-1">
+              <label className="text-xs font-semibold text-[#334155]">Facebook Page URL</label>
+              <Input
+                value={draft.contactFooter.facebookUrl || ''}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    contactFooter: { ...draft.contactFooter, facebookUrl: e.target.value },
+                  })
+                }
+                placeholder="https://www.facebook.com/hikelondonlimited"
+              />
+            </div>
+            <div className="space-y-1">
               <label className="text-xs font-semibold text-[#334155]">Copyright Notice</label>
               <Input
                 value={draft.contactFooter.copyrightText}

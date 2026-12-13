@@ -229,6 +229,7 @@ export interface SiteContactFooterContent {
   email: string;
   address: string;
   hours: string;
+  facebookUrl?: string;
   copyrightText: string;
 }
 

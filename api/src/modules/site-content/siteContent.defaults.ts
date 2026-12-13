@@ -6,7 +6,7 @@ export const DEFAULT_SITE_CONTENT = {
     headlineAfter: ' & POS in one smart platform',
     subtitle:
       'Launch a high-converting mobile-first online store synced in real time with your cloud POS and inventory. Built by Hike London for growing retail, beauty, food, and catering brands.',
-    primaryCtaLabel: 'Try Live E-commerce',
+    primaryCtaLabel: 'Book a Free Demo',
     secondaryCtaLabel: 'Explore 60% OFF Pricing',
     salesMetric: '£6,420.00',
     conversionMetric: '+32.4% online conversion lift',
@@ -85,10 +85,11 @@ export const DEFAULT_SITE_CONTENT = {
   contactFooter: {
     tagline:
       'Smart E-commerce storefronts, cloud POS, and real-time inventory engineered for modern retail, beauty, food, and catering brands.',
-    phone: '+44 20 7946 0192',
-    email: 'sales@hikelondon.co.uk',
-    address: 'London, United Kingdom',
+    phone: '+44 7778 607131',
+    email: 'info@hikelondon.uk',
+    address: 'White Horse Road, London, United Kingdom, E1 0ND',
     hours: 'Mon to Fri 09:00 to 18:00 · Sat 11:00 to 17:00',
+    facebookUrl: 'https://www.facebook.com/hikelondonlimited',
     copyrightText: '© 2026 Hike London · Smart Technology, Stronger Business. All rights reserved.',
   },
   featuredVideo: {

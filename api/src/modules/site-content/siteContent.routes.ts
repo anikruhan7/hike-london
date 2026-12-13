@@ -88,6 +88,13 @@ const sectionSchemas: Record<SiteContentKey, z.ZodTypeAny> = {
     email: cleanStr(120),
     address: cleanStr(160),
     hours: cleanStr(160),
+    facebookUrl: z
+      .string()
+      .trim()
+      .max(300)
+      .refine((v) => v === '' || /^https?:\/\//i.test(v), 'Invalid Facebook URL')
+      .optional()
+      .default('https://www.facebook.com/hikelondonlimited'),
     copyrightText: cleanStr(200),
   }),
   featuredVideo: z.object({
@@ -107,7 +114,20 @@ export async function getMergedSiteContent() {
   for (const row of rows) {
     if (SITE_CONTENT_KEYS.includes(row.key as SiteContentKey)) {
       try {
-        merged[row.key] = JSON.parse(row.valueJson);
+        const parsed = JSON.parse(row.valueJson);
+        const defVal = merged[row.key];
+        if (
+          parsed &&
+          typeof parsed === 'object' &&
+          !Array.isArray(parsed) &&
+          defVal &&
+          typeof defVal === 'object' &&
+          !Array.isArray(defVal)
+        ) {
+          merged[row.key] = { ...defVal, ...parsed };
+        } else {
+          merged[row.key] = parsed;
+        }
       } catch {
         // Keep clean default on malformed JSON
       }

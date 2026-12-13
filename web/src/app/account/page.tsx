@@ -403,8 +403,8 @@ export default function AccountPage() {
                 <h3 className="text-sm font-semibold text-[#051B38]">Explore Hike London</h3>
                 <div className="space-y-2">
                   {[
-                    { label: 'Live E-commerce Sandbox', href: '/demo-ecommerce', icon: ShoppingBag },
-                    { label: 'Live POS Sandbox', href: '/demo-pos', icon: MonitorSmartphone },
+                    { label: 'E-commerce Suite', href: '/solutions/ecommerce', icon: ShoppingBag },
+                    { label: 'Point of Sale', href: '/solutions/point-of-sale', icon: MonitorSmartphone },
                     { label: '60% OFF Pricing Plans', href: '/pricing', icon: Tag },
                     { label: 'ROI Calculator', href: '/roi-calculator', icon: Calculator },
                   ].map((item) => {

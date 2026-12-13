@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Check, MonitorSmartphone, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { apiClient } from '@/lib/api-client';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,7 +30,6 @@ export default async function SolutionDetailPage({
   }
 
   const isEcom = solution.slug === 'ecommerce';
-  const isPos = solution.slug === 'point-of-sale';
   const showMedia = true;
 
   return (
@@ -52,40 +51,13 @@ export default async function SolutionDetailPage({
                 interest={isEcom ? 'Only E-commerce' : solution.title}
                 label="Book a demo"
               />
-              {isEcom ? (
-                <Link
-                  href="/demo-ecommerce"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#00A88F] px-6 text-sm font-semibold text-white hover:bg-[#008F7A] transition-colors hl-glass-hover"
-                >
-                  <ShoppingBag className="h-4 w-4" />
-                  Try Live E-commerce Sandbox
-                </Link>
-              ) : isPos ? (
-                <Link
-                  href="/demo-pos"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#00A88F] px-6 text-sm font-semibold text-white hover:bg-[#008F7A] transition-colors hl-glass-hover"
-                >
-                  <MonitorSmartphone className="h-4 w-4" />
-                  Try Live POS Sandbox
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    href="/demo-ecommerce"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 text-sm font-medium text-white hover:bg-white/15 transition-colors"
-                  >
-                    <ShoppingBag className="h-4 w-4 text-[#6CE8D2]" />
-                    E-commerce Sandbox
-                  </Link>
-                  <Link
-                    href="/demo-pos"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 text-sm font-medium text-white hover:bg-white/15 transition-colors"
-                  >
-                    <MonitorSmartphone className="h-4 w-4 text-[#6CE8D2]" />
-                    POS Sandbox
-                  </Link>
-                </>
-              )}
+              <Link
+                href="/pricing"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 text-sm font-medium text-white hover:bg-white/15 transition-colors"
+              >
+                Explore 60% OFF Pricing
+                <ArrowRight className="h-4 w-4 text-[#6CE8D2]" />
+              </Link>
             </div>
           </div>
 

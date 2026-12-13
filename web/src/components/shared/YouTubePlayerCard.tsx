@@ -1,10 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Edit3, Loader2, Play, Video, Youtube } from 'lucide-react';
-import { apiClient } from '@/lib/api-client';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import React, { useMemo, useState } from 'react';
+import { Play, Video, Youtube } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 export function extractYouTubeId(url?: string | null): string | null {
@@ -47,8 +44,8 @@ interface YouTubePlayerCardProps {
   title: string;
   subtitle: string;
   badgeLabel?: string;
-  entityType: 'solution' | 'industry';
-  entitySlug: string;
+  entityType?: 'solution' | 'industry';
+  entitySlug?: string;
 }
 
 export function YouTubePlayerCard({
@@ -56,68 +53,10 @@ export function YouTubePlayerCard({
   title,
   subtitle,
   badgeLabel = 'YouTube Demo Video',
-  entityType,
-  entitySlug,
 }: YouTubePlayerCardProps) {
-  const [videoUrl, setVideoUrl] = useState<string>(initialUrl || '');
-  const [isSignedInAdmin, setIsSignedInAdmin] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [draftUrl, setDraftUrl] = useState<string>(initialUrl || '');
-  const [saving, setSaving] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    apiClient
-      .getAdminMe()
-      .then((res) => {
-        if (active && res.authenticated && res.user?.role === 'ADMIN') {
-          setIsSignedInAdmin(true);
-        }
-      })
-      .catch(() => {
-        // Public visitor — keep edit controls hidden
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const videoId = useMemo(() => extractYouTubeId(videoUrl), [videoUrl]);
-
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setFeedback(null);
-
-    if (draftUrl.trim() && !extractYouTubeId(draftUrl)) {
-      setError('Please enter a valid YouTube link (youtube.com/watch?v=... or youtu.be/...).');
-      return;
-    }
-
-    setSaving(true);
-    try {
-      if (entityType === 'solution') {
-        await apiClient.updateSolutionMedia(entitySlug, {
-          youtubeUrl: draftUrl.trim() || null,
-        });
-      } else {
-        await apiClient.updateIndustryMedia(entitySlug, {
-          youtubeUrl: draftUrl.trim() || null,
-        });
-      }
-      setVideoUrl(draftUrl.trim());
-      setEditing(false);
-      setPlaying(false);
-      setFeedback('YouTube video link saved.');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to save video link.');
-    } finally {
-      setSaving(false);
-    }
-  }
+  const videoId = useMemo(() => extractYouTubeId(initialUrl), [initialUrl]);
 
   return (
     <div className="rounded-2xl border border-[#D3DAE4] bg-white shadow-sm overflow-hidden">
@@ -130,59 +69,7 @@ export function YouTubePlayerCard({
           <h2 className="text-xl sm:text-2xl font-semibold text-[#051B38]">{title}</h2>
           <p className="text-sm text-[#475569]">{subtitle}</p>
         </div>
-
-        {isSignedInAdmin && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setDraftUrl(videoUrl);
-              setEditing((prev) => !prev);
-              setError(null);
-              setFeedback(null);
-            }}
-            className="shrink-0"
-          >
-            <Edit3 className="h-4 w-4" />
-            {videoId ? 'Change YouTube URL' : 'Add YouTube Demo Ad'}
-          </Button>
-        )}
       </div>
-
-      {isSignedInAdmin && editing && (
-        <form
-          onSubmit={handleSave}
-          className="p-5 sm:px-7 bg-[#F6FAFB] border-b border-slate-200 space-y-3"
-        >
-          <label className="text-xs font-semibold text-[#0A356B] block">
-            Paste YouTube Video URL (plays directly on this page)
-          </label>
-          <div className="flex flex-col sm:flex-row gap-2.5">
-            <Input
-              value={draftUrl}
-              onChange={(e) => setDraftUrl(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=..."
-              className="bg-white"
-            />
-            <Button type="submit" variant="teal" disabled={saving} className="shrink-0">
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save Video'}
-            </Button>
-          </div>
-          {error && (
-            <p className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
-              {error}
-            </p>
-          )}
-        </form>
-      )}
-
-      {feedback && (
-        <div className="px-6 py-2.5 bg-emerald-50 border-b border-emerald-200 text-xs font-medium text-emerald-800 flex items-center gap-1.5">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-          {feedback}
-        </div>
-      )}
 
       <div className="p-5 sm:p-7 bg-[#051B38]">
         {videoId ? (
@@ -232,16 +119,6 @@ export function YouTubePlayerCard({
                 Our dedicated walkthrough video for this sector will be published here shortly.
               </p>
             </div>
-            {isSignedInAdmin && (
-              <Button
-                type="button"
-                variant="teal"
-                size="sm"
-                onClick={() => setEditing(true)}
-              >
-                Add YouTube Video Link
-              </Button>
-            )}
           </div>
         )}
       </div>
