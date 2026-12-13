@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { Bot, CheckCircle2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSiteContent } from '@/components/providers/SiteContentContext';
 import { useBookDemo } from '@/components/modals/BookDemoContext';
@@ -14,7 +14,7 @@ export function HeroSection({ initialHero }: { initialHero?: SiteHeroContent }) 
   const hero = initialHero ?? content.hero;
 
   return (
-    <section className="relative w-full hl-hero-gradient text-white py-12 sm:py-16 lg:py-20 overflow-hidden">
+    <section className="relative w-full hl-hero-gradient text-white py-12 sm:py-16 lg:py-22 overflow-hidden">
       <div className="em-container relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
         {/* Left column: E-commerce-first Headline, subtitle, clean CTAs */}
         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
@@ -58,22 +58,34 @@ export function HeroSection({ initialHero }: { initialHero?: SiteHeroContent }) 
           </div>
         </div>
 
-        {/* Right column: Vibrant Colorful E-commerce Storefront Visual */}
+        {/* Right column: Frameless Multi-Device E-commerce Showcase with Ambient Depth */}
         <div className="lg:col-span-6 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[600px] rounded-3xl overflow-hidden border border-white/15 bg-[#071A33] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
-            <div className="aspect-[16/10] w-full overflow-hidden">
-              <img
-                src="/images/home/hero-ecommerce.jpg"
-                alt="Hike London modern E-commerce online storefront displayed on a sleek laptop with a smiling shopper"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-[#051B38]/95 border-t border-white/10 text-xs">
-              <span className="inline-flex items-center gap-2 font-semibold text-[#6CE8D2]">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Unified E-commerce · Cloud POS · AI Automation
-              </span>
-              <span className="text-slate-300 font-medium">60% OFF Launch Offer</span>
+          <div className="relative w-full max-w-[620px]">
+            {/* Ambient radial glow blending showcase seamlessly into hero backdrop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#00A88F]/25 via-[#22D3EE]/15 to-transparent blur-2xl"
+            />
+
+            <div className="relative rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(2,10,24,0.55)] ring-1 ring-white/15 bg-[#051B38]">
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src="/images/home/hero-ecommerce.jpg?v=2"
+                  alt="Hike London omnichannel E-commerce storefront displayed across sleek laptop and mobile devices with contactless checkout"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                />
+              </div>
+
+              {/* Subtle floating frosted pills — clean modern SaaS depth without boxy frames */}
+              <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#051B38]/80 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-[11.5px] font-semibold text-white shadow-lg absolute top-4 left-4">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                Webstore · Cloud POS · Live Sync
+              </div>
+
+              <div className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-white/60 px-3.5 py-1.5 text-[11.5px] font-bold text-[#051B38] shadow-lg absolute bottom-4 right-4">
+                <Bot className="h-3.5 w-3.5 text-[#007F6B]" />
+                Free AI Chatbot · 24/7 Sales
+              </div>
             </div>
           </div>
         </div>

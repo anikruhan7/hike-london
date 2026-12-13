@@ -51,34 +51,31 @@ export function FeatureEcommerce({
           </div>
         </MotionReveal>
 
-        {/* Right Visual: Vibrant Colorful Omnichannel E-commerce Photography */}
+        {/* Right Visual: Edge-to-Edge Editorial E-commerce Photography + Floating Frosted Pill */}
         <MotionReveal direction="right" delayMs={100} className="lg:col-span-6 order-1 lg:order-2">
-          <div className="rounded-3xl bg-gradient-to-br from-[#F0FAF8] via-[#FFFFFF] to-[#EEF5FF] p-3.5 sm:p-5 border border-slate-200/90 shadow-md space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A2549] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white">
+          <div className="relative rounded-3xl overflow-hidden shadow-[0_22px_55px_rgba(5,27,56,0.12)] ring-1 ring-slate-900/5 bg-white">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <img
+                src="/images/home/feature-ecommerce.jpg"
+                alt="Colorful omnichannel E-commerce storefront across laptop and mobile with shopping bags and express checkout"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </div>
+            <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#051B38]/90 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-white shadow">
                 <Bot className="h-3.5 w-3.5 text-[#6CE8D2]" />
-                FREE AI CHATBOT INCLUDED
+                Free AI Chatbot
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#051B38]">
-                <Tag className="h-3.5 w-3.5 text-[#00A88F]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#051B38] shadow">
+                <Tag className="h-3 w-3 text-[#007F6B]" />
                 {data.promoCodeLabel}
               </span>
             </div>
-
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm bg-white">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src="/images/home/feature-ecommerce.jpg"
-                  alt="Colorful omnichannel E-commerce storefront across laptop and mobile with shopping bags and express checkout"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white border-t border-slate-100 text-xs">
-                <span className="font-semibold text-[#051B38]">
-                  Mobile-First Storefront &amp; Click &amp; Collect
-                </span>
-                <span className="font-bold text-[#007F6B]">{data.launchOfferLabel}</span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-white border-t border-slate-100 text-xs">
+              <span className="font-semibold text-[#051B38]">
+                Mobile-First Storefront &amp; Click &amp; Collect
+              </span>
+              <span className="font-bold text-[#007F6B]">{data.launchOfferLabel}</span>
             </div>
           </div>
         </MotionReveal>

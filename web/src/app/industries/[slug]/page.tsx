@@ -156,8 +156,8 @@ export default async function IndustryDetailPage({
                     imageFirst ? 'order-1' : 'order-1 lg:order-2'
                   }`}
                 >
-                  <div className="rounded-3xl bg-white p-3.5 sm:p-4 border border-slate-200/90 shadow-md overflow-hidden">
-                    <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl">
+                  <div className="rounded-3xl overflow-hidden shadow-[0_18px_48px_rgba(5,27,56,0.10)] ring-1 ring-slate-900/5 bg-white">
+                    <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
                         src={block.imageUrl}
                         alt={block.imageAlt}
@@ -240,8 +240,8 @@ export default async function IndustryDetailPage({
                     imageFirst ? 'order-1' : 'order-1 lg:order-2'
                   }`}
                 >
-                  <div className="rounded-3xl bg-[#F8FAFC] p-3.5 sm:p-4 border border-slate-200/90 shadow-md overflow-hidden">
-                    <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl">
+                  <div className="rounded-3xl overflow-hidden shadow-[0_18px_48px_rgba(5,27,56,0.10)] ring-1 ring-slate-900/5 bg-white">
+                    <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
                         src={block.imageUrl}
                         alt={block.imageAlt}

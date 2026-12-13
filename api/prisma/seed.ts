@@ -57,14 +57,14 @@ async function main() {
       youtubeUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
       screenshotsJson: JSON.stringify([
         {
-          title: 'Modern Responsive Storefront',
-          caption: 'Clean desktop and mobile product grids with live variant swatches, instant search, and slide-out shopping bag.',
-          imageUrl: '/images/screenshots/ecommerce-storefront.svg',
+          title: 'Multi-Device Responsive Storefront',
+          caption: 'Clean desktop and mobile product grids with live variant swatches, instant search, and contactless checkout.',
+          imageUrl: '/images/home/hero-ecommerce.jpg?v=2',
         },
         {
-          title: 'Express Checkout & Click & Collect',
-          caption: 'Frictionless one-page checkout with store pickup, promo codes, and automatic loyalty point redemption.',
-          imageUrl: '/images/screenshots/ecommerce-checkout.svg',
+          title: 'Omnichannel E-commerce & Click & Collect',
+          caption: 'Frictionless one-page checkout with store pickup, promo codes, Free AI Chatbot, and loyalty point redemption.',
+          imageUrl: '/images/home/feature-ecommerce.jpg',
         },
       ]),
       highlightsJson: JSON.stringify([
@@ -90,14 +90,14 @@ async function main() {
       youtubeUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
       screenshotsJson: JSON.stringify([
         {
-          title: 'Touchscreen POS Register',
-          caption: 'Fast category tiles, barcode scanning, VIP discounts, and one-tap checkout on any tablet or counter screen.',
-          imageUrl: '/images/screenshots/pos-register.svg',
+          title: 'Touchscreen Boutique Cloud POS',
+          caption: 'Fast category tiles, barcode scanning, contactless tap checkout, and VIP discounts on any counter screen.',
+          imageUrl: '/images/home/feature-pos.jpg',
         },
         {
           title: 'Customer Loyalty & Digital Receipts',
           caption: 'Identify repeat shoppers in seconds, apply loyalty points or gift cards, and send instant receipts.',
-          imageUrl: '/images/screenshots/pos-loyalty.svg',
+          imageUrl: '/images/home/feature-loyalty.jpg',
         },
       ]),
       highlightsJson: JSON.stringify([
@@ -124,13 +124,13 @@ async function main() {
       screenshotsJson: JSON.stringify([
         {
           title: 'Centralized Variant Matrix & Live Sync',
-          caption: 'Track On Hand, Allocated, and Incoming stock across POS, Webstore, and marketplaces from one clean grid.',
-          imageUrl: '/images/screenshots/inventory-matrix.svg',
+          caption: 'Track On Hand, Allocated, and Incoming stock across POS, Webstore, and marketplaces from one clean hub.',
+          imageUrl: '/images/home/feature-inventory.jpg',
         },
         {
-          title: 'Purchase Orders & Multi-Store Transfers',
-          caption: 'Automate supplier replenishment, scan incoming deliveries, and rebalance stock across branches effortlessly.',
-          imageUrl: '/images/screenshots/inventory-po.svg',
+          title: 'Fast Order Packing & Replenishment',
+          caption: 'Automate supplier replenishment, prepare online deliveries quickly, and rebalance stock across branches.',
+          imageUrl: '/images/blog/blog-ecommerce-growth.jpg',
         },
       ]),
       highlightsJson: JSON.stringify([
@@ -154,7 +154,18 @@ async function main() {
         'Reward customers seamlessly both online and in-store using unified point balances, birthday vouchers, tier discounts, and digital gift cards.',
       iconName: 'Award',
       youtubeUrl: null,
-      screenshotsJson: JSON.stringify([]),
+      screenshotsJson: JSON.stringify([
+        {
+          title: 'In-Store & Online VIP Loyalty Cards',
+          caption: 'Reward shoppers automatically with unified points, birthday perks, and branded gift cards.',
+          imageUrl: '/images/home/feature-loyalty.jpg',
+        },
+        {
+          title: 'Omnichannel Beauty & Lifestyle Rewards',
+          caption: 'Turn first-time online buyers into repeat regulars across webstore and physical boutiques.',
+          imageUrl: '/images/blog/blog-omnichannel-retail.jpg',
+        },
+      ]),
       highlightsJson: JSON.stringify([
         'Unified customer points earned and redeemed across E-commerce and POS',
         'VIP customer groups with automatic percentage or item-level deals',
@@ -176,7 +187,18 @@ async function main() {
         'Eliminate manual end-of-month data entry with automated daily sales journals, VAT breakdowns, supplier invoices, and payout matching.',
       iconName: 'Calculator',
       youtubeUrl: null,
-      screenshotsJson: JSON.stringify([]),
+      screenshotsJson: JSON.stringify([
+        {
+          title: 'Visual Revenue & VAT Dashboards',
+          caption: 'Track daily sales journals, VAT splits, and store-by-store profitability from one clear dashboard.',
+          imageUrl: '/images/home/feature-analytics.jpg',
+        },
+        {
+          title: 'Founder-Ready Financial Clarity',
+          caption: 'Review clean Xero and QuickBooks synced summaries with zero manual spreadsheet reconciliation.',
+          imageUrl: '/images/blog/blog-pricing-value.jpg',
+        },
+      ]),
       highlightsJson: JSON.stringify([
         'Automated daily posting of sales, refunds, taxes, and tender totals',
         'Direct sync with leading cloud accounting suites like Xero and QuickBooks',
@@ -198,7 +220,18 @@ async function main() {
         'Unify order histories, delivery addresses, loyalty balances, and marketing preferences so your team delivers tailored service at every touchpoint.',
       iconName: 'Users',
       youtubeUrl: null,
-      screenshotsJson: JSON.stringify([]),
+      screenshotsJson: JSON.stringify([
+        {
+          title: '360-Degree Customer Profiles',
+          caption: 'See full online and counter purchase history, VIP tiers, and preferences in under a second.',
+          imageUrl: '/images/blog/blog-pricing-value.jpg',
+        },
+        {
+          title: 'Personalised Boutique Service',
+          caption: 'Deliver warm, tailored service online and at the till backed by unified CRM insights.',
+          imageUrl: '/images/home/feature-loyalty.jpg',
+        },
+      ]),
       highlightsJson: JSON.stringify([
         'Instant customer lookup by name, phone, email, or loyalty card',
         'Full omnichannel order archive for effortless returns and support',
@@ -677,7 +710,7 @@ Every online checkout immediately updates your central inventory and in-store PO
 ### 3. Flexible Monthly or One-Time Lifetime Ownership
 Whether you prefer predictable monthly subscriptions starting at £50/month or a one-time Lifetime package with no ongoing subscription fees, Hike London scales cleanly as your brand expands.`,
       coverVariant: 'mobile-storefront',
-      coverImageUrl: '/images/screenshots/ecommerce-storefront.svg',
+      coverImageUrl: '/images/blog/blog-ecommerce-growth.jpg',
       authorName: 'Amelia Reed',
       authorRole: 'E-commerce Strategy Lead',
       readTimeMin: 6,
@@ -699,7 +732,7 @@ With Lifetime Pack 01 (£370 one-time) and Lifetime Pack 02 (£520 one-time), es
 ### Verdict
 Compare your 12-month software budget: many single-store and online-first brands recoup a Lifetime license in under 8 months.`,
       coverVariant: 'vs-ecommerce',
-      coverImageUrl: '/images/screenshots/pos-register.svg',
+      coverImageUrl: '/images/blog/blog-pricing-value.jpg',
       authorName: 'Marcus Vance',
       authorRole: 'Solutions Architect',
       readTimeMin: 5,
@@ -718,7 +751,7 @@ Group shades, weights, and curated event bundles cleanly in one dashboard while 
 ### Unified Customer Loyalty
 Reward online and counter shoppers with automatic points, VIP discounts, and promo codes to turn first-time visitors into loyal regulars.`,
       coverVariant: 'pos-counter',
-      coverImageUrl: '/images/screenshots/inventory-matrix.svg',
+      coverImageUrl: '/images/blog/blog-omnichannel-retail.jpg',
       authorName: 'Priya Patel',
       authorRole: 'Customer Success Director',
       readTimeMin: 5,

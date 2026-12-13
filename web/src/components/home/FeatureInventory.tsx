@@ -25,20 +25,18 @@ export function FeatureInventory({
   return (
     <section className="w-full bg-[#F8FAFC] py-14 sm:py-16 lg:py-20 overflow-hidden border-y border-slate-200/70">
       <div className="em-container grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-        {/* Left Visual: Vibrant Colorful Retail Inventory Photography */}
+        {/* Left Visual: Edge-to-Edge Editorial Inventory Photography */}
         <MotionReveal direction="left" className="lg:col-span-6">
-          <div className="rounded-3xl bg-white p-3.5 sm:p-5 border border-slate-200/90 shadow-md space-y-3.5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src="/images/home/feature-inventory.jpg"
-                  alt="Retail manager inspecting live multi-channel inventory metrics on a tablet beside colorful organized stock shelves"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
+          <div className="relative rounded-3xl overflow-hidden shadow-[0_22px_55px_rgba(5,27,56,0.12)] ring-1 ring-slate-900/5 bg-white">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <img
+                src="/images/home/feature-inventory.jpg"
+                alt="Retail manager inspecting live multi-channel inventory metrics on a tablet beside colorful organized stock shelves"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3.5 bg-white border-t border-slate-100">
               {CHANNELS.map((ch) => {
                 const Icon = ch.icon;
                 return (
